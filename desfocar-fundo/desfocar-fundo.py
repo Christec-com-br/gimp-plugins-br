@@ -20,8 +20,10 @@ from gi.repository import GLib
 from gi.repository import GObject
 
 PROC = 'python-fu-desfocar-fundo'
+PROC_ATUALIZAR = 'python-fu-atualizar-desfoque'
+INTENSIDADE_PADRAO = 12
 PROC_REMOVER = 'python-fu-remover-fundo'
-MARCA = 'desfocar-fundo'        # parasita da camada criada: guarda a camada de origem
+MARCA = 'desfocar-fundo'        # parasita da camada criada: "origem|intensidade"
 
 
 def erro(procedure, mensagem):
@@ -38,13 +40,33 @@ def todas_as_camadas(itens):
                 yield filho
 
 
-def remover_anteriores(image, camada):
-    """Tira o fundo desfocado feito antes para esta mesma camada."""
+def anteriores(image, camada):
+    """Fundos desfocados feitos antes para esta camada: lista de (camada do fundo, intensidade)."""
     origem = str(camada.get_tattoo())
-    for item in list(todas_as_camadas(image.get_layers())):
+    achados = []
+    for item in todas_as_camadas(image.get_layers()):
         parasita = item.get_parasite(MARCA)
-        if parasita is not None and bytes(parasita.get_data()).decode('utf-8', 'replace') == origem:
-            image.remove_layer(item)
+        if parasita is None:
+            continue
+        partes = bytes(parasita.get_data()).decode('utf-8', 'replace').split('|')
+        if partes[0] != origem:
+            continue
+        try:
+            intensidade = int(partes[1])
+        except (IndexError, ValueError):
+            intensidade = INTENSIDADE_PADRAO
+        achados.append((item, intensidade))
+    return achados
+
+
+def camada_escolhida(drawables):
+    """Devolve (camada, estava_na_mascara). Aceita a camada ou a máscara dela selecionada."""
+    item = drawables[0] if len(drawables) == 1 else None
+    if isinstance(item, Gimp.LayerMask):
+        return Gimp.Layer.from_mask(item), True
+    if isinstance(item, Gimp.Layer) and not item.is_group():
+        return item, False
+    return None, False
 
 
 def remover_fundo(image, camada):
@@ -71,8 +93,8 @@ def desfocar(camada, intensidade):
 
 
 def desfocar_fundo(procedure, run_mode, image, drawables, config, data):
-    camada = drawables[0] if len(drawables) == 1 else None
-    if not isinstance(camada, Gimp.Layer) or camada.is_group():
+    camada, na_mascara = camada_escolhida(drawables)
+    if camada is None:
         return erro(procedure, 'Selecione uma única camada (que não seja um grupo).')
 
     if run_mode == Gimp.RunMode.INTERACTIVE:
@@ -84,8 +106,21 @@ def desfocar_fundo(procedure, run_mode, image, drawables, config, data):
         if not confirmou:
             return procedure.new_return_values(Gimp.PDBStatusType.CANCEL, GLib.Error())
 
-    intensidade = config.get_property('intensidade')
+    return aplicar(procedure, image, camada, na_mascara, config.get_property('intensidade'))
 
+
+def atualizar_desfoque(procedure, run_mode, image, drawables, config, data):
+    camada, na_mascara = camada_escolhida(drawables)
+    if camada is None:
+        return erro(procedure, 'Selecione uma única camada (que não seja um grupo).')
+    feitos = anteriores(image, camada)
+    if not feitos or camada.get_mask() is None:
+        return erro(procedure, 'Esta camada ainda não tem fundo desfocado. '
+                               'Use primeiro Camada > Desfocar fundo...')
+    return aplicar(procedure, image, camada, na_mascara, feitos[0][1])
+
+
+def aplicar(procedure, image, camada, na_mascara, intensidade):
     Gimp.progress_init('Processando… desfocando o fundo')
     image.undo_group_start()
     try:
@@ -98,7 +133,8 @@ def desfocar_fundo(procedure, run_mode, image, drawables, config, data):
 
         selecao_original = Gimp.Selection.save(image)
         Gimp.Selection.none(image)
-        remover_anteriores(image, camada)
+        for antigo, _ in anteriores(image, camada):
+            image.remove_layer(antigo)
 
         # Duas cópias da foto: a de baixo é desfocada inteira; na de cima o assunto é
         # apagado antes do desfoque, para as cores dele não vazarem para o fundo (halo).
@@ -124,11 +160,13 @@ def desfocar_fundo(procedure, run_mode, image, drawables, config, data):
         limpa.levels(Gimp.HistogramChannel.ALPHA, 0.0, 0.03, True, 1.0, 0.0, 1.0, True)
         fundo = image.merge_down(limpa, Gimp.MergeType.EXPAND_AS_NECESSARY)
         fundo.set_name('Fundo desfocado')
-        fundo.attach_parasite(Gimp.Parasite.new(MARCA, 1, str(camada.get_tattoo()).encode('utf-8')))
+        fundo.attach_parasite(Gimp.Parasite.new(MARCA, 1, ('%d|%d' % (camada.get_tattoo(), intensidade)).encode('utf-8')))
 
         image.select_item(Gimp.ChannelOps.REPLACE, selecao_original)
         image.remove_channel(selecao_original)
         image.set_selected_layers([camada])
+        if na_mascara:
+            camada.set_edit_mask(True)      # continua pronto para pintar a máscara
     finally:
         image.undo_group_end()
         Gimp.progress_end()
@@ -139,12 +177,26 @@ def desfocar_fundo(procedure, run_mode, image, drawables, config, data):
 
 class DesfocarFundo(Gimp.PlugIn):
     def do_query_procedures(self):
-        return [PROC]
+        return [PROC, PROC_ATUALIZAR]
 
     def do_set_i18n(self, procname):
         return False
 
     def do_create_procedure(self, name):
+        if name == PROC_ATUALIZAR:
+            procedure = Gimp.ImageProcedure.new(self, name, Gimp.PDBProcType.PLUGIN,
+                                                atualizar_desfoque, None)
+            procedure.set_image_types('RGB*, GRAY*')
+            procedure.set_sensitivity_mask(Gimp.ProcedureSensitivityMask.DRAWABLE)
+            procedure.set_menu_label('Atualizar desfoque')
+            procedure.set_documentation(
+                'Refaz o fundo desfocado depois de corrigir a máscara',
+                'Depois de corrigir a máscara da camada com o pincel, refaz o fundo desfocado '
+                'a partir da máscara corrigida, com a mesma intensidade de antes.',
+                name)
+            procedure.set_attribution('Filipe', 'Filipe', '2026')
+            procedure.add_menu_path('<Image>/Layer')
+            return procedure
         procedure = Gimp.ImageProcedure.new(self, name, Gimp.PDBProcType.PLUGIN, desfocar_fundo, None)
         procedure.set_image_types('RGB*, GRAY*')
         procedure.set_sensitivity_mask(Gimp.ProcedureSensitivityMask.DRAWABLE)
@@ -158,7 +210,7 @@ class DesfocarFundo(Gimp.PlugIn):
         procedure.add_menu_path('<Image>/Layer')
         procedure.add_int_argument('intensidade', 'Intensidade do desfoque (px)',
                                    'Quanto maior, mais desfocado fica o fundo',
-                                   1, 500, 12, GObject.ParamFlags.READWRITE)
+                                   1, 500, INTENSIDADE_PADRAO, GObject.ParamFlags.READWRITE)
         return procedure
 
 
