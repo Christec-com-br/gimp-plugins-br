@@ -1,0 +1,88 @@
+# gimp-plugins-br
+
+Plugins em português para o GIMP 3. Cada plugin fica na sua própria pasta e pode ser
+instalado sozinho.
+
+Testados no GIMP 3.0.2 para Windows.
+
+## Plugins
+
+| Plugin | Onde aparece no GIMP | O que faz |
+| --- | --- | --- |
+| [Copiar tamanho e posição](copiar-geometria) | Camada > Copiar tamanho e posição / Colar tamanho e posição | Copia o tamanho e a posição de uma camada e aplica em outras. |
+| [Criar forma](criar-forma) | Formas > Criar forma... / Refazer forma... | Desenha formas geométricas, setas, balões e linhas com bordas suaves, escolhidas por miniatura. |
+| [Remover fundo](remover-fundo) | Camada > Remover fundo | Remove o fundo da camada com IA, rodando no próprio computador. |
+| [Contorno e sombra](contorno-sombra) | Camada > Contorno e sombra... | Cria um contorno estilo adesivo e uma sombra suave em volta do que está na camada. |
+
+## Como instalar um plugin
+
+1. Baixe o arquivo `.zip` do plugin que você quer, na área **Releases** deste repositório.
+2. No Windows, abra a pasta de plugins do GIMP:
+
+   ```
+   explorer "%APPDATA%\GIMP\3.0\plug-ins"
+   ```
+
+3. Descompacte o `.zip` ali dentro. O resultado tem de ser uma pasta com o nome do plugin
+   e, dentro dela, o arquivo `.py` de mesmo nome. Exemplo:
+   `plug-ins\criar-forma\criar-forma.py`.
+4. Feche e abra o GIMP.
+
+O **Remover fundo** tem um passo a mais, descrito abaixo.
+
+## Copiar tamanho e posição
+
+1. Selecione a camada de origem e use **Camada > Copiar tamanho e posição**.
+2. Selecione uma ou mais camadas de destino e use **Camada > Colar tamanho e posição**.
+
+## Criar forma
+
+![Formas disponíveis](imagens/formas.png)
+
+- **Formas > Criar forma...** abre uma grade de miniaturas com 45 formas: retângulos,
+  elipse, triângulos, polígonos, estrelas, setas, coração, balões de fala e de pensamento,
+  linhas e linhas com seta.
+- A forma é desenhada numa camada nova, na área da seleção atual. Sem seleção, fica
+  centralizada na imagem.
+- Opções: largura e altura, preenchimento, cor, espessura e cor da borda, raio dos cantos.
+
+![Grade de miniaturas](imagens/grade-de-formas.png)
+
+**Formas > Refazer forma...** redesenha uma forma já criada em outro tamanho, sem
+distorcer. Serve, por exemplo, para alongar uma seta sem esticar a ponta.
+
+![Refazer forma](imagens/refazer-forma.png)
+
+## Remover fundo
+
+**Camada > Remover fundo** separa o assunto do fundo e aplica o resultado como máscara de
+camada. Nada é apagado: a máscara pode ser corrigida à mão ou excluída.
+
+O modelo de IA roda fora do GIMP, num ambiente Python próprio, usando a biblioteca
+[rembg](https://github.com/danielgatis/rembg). Além de copiar a pasta do plugin, é preciso
+montar esse ambiente uma vez (testado com Python 3.12):
+
+```
+python -m venv "%USERPROFILE%\.gimp-remover-fundo\venv"
+```
+
+```
+"%USERPROFILE%\.gimp-remover-fundo\venv\Scripts\pip.exe" install "rembg[cpu]"
+```
+
+Na primeira vez que o plugin é usado, o modelo (cerca de 170 MB) é baixado
+automaticamente; por isso a primeira execução demora mais.
+
+## Contorno e sombra
+
+1. Selecione a camada já recortada (por exemplo, depois do Remover fundo).
+2. Use **Camada > Contorno e sombra...** e escolha as opções:
+   - contorno: espessura e cor;
+   - sombra: deslocamento, suavidade, cor e opacidade.
+3. O contorno e a sombra são criados em camadas próprias, embaixo da camada selecionada.
+
+Rodar de novo na mesma camada substitui o contorno e a sombra anteriores.
+
+## Licença
+
+GPL v3 ou posterior. Veja o arquivo [LICENSE](LICENSE).
