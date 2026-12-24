@@ -262,7 +262,7 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
     <ol class="passos">
       <li>Abra a foto no GIMP.</li>
       <li>No painel de camadas, clique na camada da foto.</li>
-      <li>Vá em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Remover fundo</b> e aguarde alguns segundos.</li>
+      <li>Vá em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Remover fundo</b> e aguarde alguns segundos.<figure><img src="imagens/menu-camada.png" alt="Menu Camada do GIMP com os comandos dos plugins" loading="lazy" width="562" height="557"><figcaption>Os comandos dos plugins ficam no fim do menu Camada.</figcaption></figure></li>
       <li>O fundo fica transparente. Para salvar com transparência, exporte em PNG.</li>
     </ol>
   </div>
@@ -296,7 +296,7 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
     <h2>Passo a passo</h2>
     <ol class="passos">
       <li>Clique na camada com a pessoa ou o objeto. Não precisa remover o fundo antes: se a foto ainda tem o fundo original, ele é removido automaticamente.</li>
-      <li>Vá em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Trocar fundo...</b></li>
+      <li>Vá em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Trocar fundo...</b><figure><img src="imagens/menu-camada.png" alt="Menu Camada do GIMP com os comandos dos plugins" loading="lazy" width="562" height="557"><figcaption>Os comandos dos plugins ficam no fim do menu Camada.</figcaption></figure></li>
       <li>Escolha o tipo de fundo novo e clique em OK.</li>
       <li>O fundo entra numa camada chamada <b>Fundo novo</b>, embaixo da sua.</li>
     </ol>
@@ -309,6 +309,7 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
       <li><b>Imagem:</b> um arquivo do computador. Ele cobre a tela inteira, centralizado e sem distorcer; o que sobra é cortado.</li>
     </ul>
     <p>A janela mostra todos os campos de uma vez. Os que não valem para o tipo escolhido são ignorados.</p>
+    <figure><img src="imagens/janela-trocar-fundo.png" alt="Janela de opções do Trocar fundo" loading="lazy" width="459" height="337"><figcaption>A janela do Trocar fundo.</figcaption></figure>
   </div>
   <div class="cartao">
     <h2>Bom saber</h2>
@@ -329,7 +330,7 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
     <ol class="passos">
       <li>Clique na camada com a foto, ainda com o fundo original.</li>
       <li>Vá em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Desfocar fundo...</b></li>
-      <li>Escolha a intensidade do desfoque (quanto maior, mais borrado) e clique em OK.</li>
+      <li>Escolha a intensidade do desfoque (quanto maior, mais borrado) e clique em OK.<figure><img src="imagens/janela-desfocar-fundo.png" alt="Janela de opções do Desfocar fundo" loading="lazy" width="459" height="190"><figcaption>A janela do Desfocar fundo.</figcaption></figure></li>
       <li>A pessoa continua nítida na camada da foto, e aparece embaixo uma camada chamada <b>Fundo desfocado</b>.</li>
     </ol>
     <p>Para mudar a intensidade, rode o comando de novo: o desfoque anterior é substituído.</p>
@@ -363,9 +364,9 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
     <h2>Passo a passo</h2>
     <ol class="passos">
       <li>Clique na camada já recortada (por exemplo, depois do <a href="#remover-fundo">Remover fundo</a>). Sem recorte, o contorno sai em volta do retângulo inteiro.</li>
-      <li>Vá em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Contorno e sombra...</b></li>
+      <li>Vá em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Contorno e sombra...</b><figure><img src="imagens/menu-camada.png" alt="Menu Camada do GIMP com os comandos dos plugins" loading="lazy" width="562" height="557"><figcaption>Os comandos dos plugins ficam no fim do menu Camada.</figcaption></figure></li>
       <li>Ajuste as opções e clique em OK.</li>
-      <li>Aparecem duas camadas novas embaixo da sua: <b>Contorno</b> e <b>Sombra</b>.</li>
+      <li>Aparecem duas camadas novas embaixo da sua: <b>Contorno</b> e <b>Sombra</b>.<figure><img src="imagens/resultado-contorno-sombra.png" alt="Estrela azul com contorno vermelho e sombra" loading="lazy" width="481" height="600"><figcaption>Uma forma com contorno vermelho e sombra.</figcaption></figure></li>
     </ol>
   </div>
   <div class="cartao">
@@ -375,6 +376,7 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
       <li><b>Sombra:</b> liga ou desliga, deslocamento horizontal e vertical, suavidade, cor e opacidade.</li>
     </ul>
     <p>Dá para usar só o contorno ou só a sombra.</p>
+    <figure><img src="imagens/janela-contorno-sombra.png" alt="Janela de opções do Contorno e sombra" loading="lazy" width="462" height="462"><figcaption>A janela do Contorno e sombra.</figcaption></figure>
   </div>
   <div class="cartao">
     <h2>Bom saber</h2>
@@ -394,11 +396,11 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
     <h2>Passo a passo</h2>
     <ol class="passos">
       <li>Se quiser definir onde a forma vai ficar, faça uma seleção retangular nessa área. Sem seleção, a forma fica centralizada na imagem.</li>
-      <li>Vá em <b class="menu-gimp">Formas</b> › <b class="menu-gimp">Criar forma...</b> (o menu <b>Formas</b> fica na barra de menus do GIMP).</li>
+      <li>Vá em <b class="menu-gimp">Formas</b> › <b class="menu-gimp">Criar forma...</b> (o menu <b>Formas</b> fica na barra de menus do GIMP).<figure><img src="imagens/menu-formas.png" alt="Menu Formas na barra de menus do GIMP" loading="lazy" width="366" height="82"><figcaption>O menu Formas, entre Filtros e Janelas.</figcaption></figure></li>
       <li>Clique na miniatura da forma que você quer.</li>
       <li>Ajuste as opções e clique em OK. A forma é desenhada numa camada nova.</li>
     </ol>
-    <figure><img src="imagens/grade-de-formas.png" alt="Grade com as miniaturas das formas" loading="lazy" width="580" height="305"><figcaption>A grade de miniaturas: passe o mouse para ver o nome de cada forma.</figcaption></figure>
+    <figure><img src="imagens/janela-criar-forma.png" alt="Janela do Criar forma, com a grade de miniaturas e as opções" loading="lazy" width="577" height="683"><figcaption>A janela do Criar forma: passe o mouse sobre uma miniatura para ver o nome da forma.</figcaption></figure>
   </div>
   <div class="cartao">
     <h2>Opções</h2>
@@ -420,7 +422,7 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
     <ol class="passos">
       <li>Clique na camada de uma forma criada pelo plugin.</li>
       <li>Vá em <b class="menu-gimp">Formas</b> › <b class="menu-gimp">Refazer forma...</b></li>
-      <li>A janela abre com as opções que a forma já tinha. Mude a largura, a altura, as cores ou até a forma, e clique em OK.</li>
+      <li>A janela abre com as opções que a forma já tinha. Mude a largura, a altura, as cores ou até a forma, e clique em OK.<figure><img src="imagens/janela-refazer-forma.png" alt="Janela do Refazer forma com as opções da forma atual" loading="lazy" width="578" height="684"><figcaption>A janela do Refazer forma já vem com as opções da forma.</figcaption></figure></li>
     </ol>
     <p>Se você já esticou a camada com a ferramenta de redimensionar, o Refazer forma usa o tamanho atual dela e redesenha sem distorção.</p>
     <figure><img src="imagens/refazer-forma.png" alt="Setas esticadas e depois refeitas sem distorção" loading="lazy"><figcaption>Formas esticadas e, depois, refeitas no mesmo tamanho.</figcaption></figure>
@@ -436,7 +438,7 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
     <h2>Passo a passo</h2>
     <ol class="passos">
       <li>Clique na camada que está do jeito certo.</li>
-      <li>Vá em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Copiar tamanho e posição</b>.</li>
+      <li>Vá em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Copiar tamanho e posição</b>.<figure><img src="imagens/menu-camada.png" alt="Menu Camada do GIMP com os comandos dos plugins" loading="lazy" width="562" height="557"><figcaption>Os comandos dos plugins ficam no fim do menu Camada.</figcaption></figure></li>
       <li>Clique na camada que deve ficar igual. Pode selecionar várias de uma vez.</li>
       <li>Vá em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Colar tamanho e posição</b>.</li>
     </ol>

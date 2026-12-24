@@ -48,7 +48,7 @@ O **Remover fundo** tem um passo a mais, descrito abaixo.
   centralizada na imagem.
 - Opções: largura e altura, preenchimento, cor, espessura e cor da borda, raio dos cantos.
 
-![Grade de miniaturas](docs/imagens/grade-de-formas.png)
+![Janela do Criar forma](docs/imagens/janela-criar-forma.png)
 
 **Formas > Refazer forma...** redesenha uma forma já criada em outro tamanho, sem
 distorcer. Serve, por exemplo, para alongar uma seta sem esticar a ponta.
