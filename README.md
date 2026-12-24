@@ -39,7 +39,7 @@ O **Remover fundo** tem um passo a mais, descrito abaixo.
 
 ## Criar forma
 
-![Formas disponíveis](imagens/formas.png)
+![Formas disponíveis](docs/imagens/formas.png)
 
 - **Formas > Criar forma...** abre uma grade de miniaturas com 45 formas: retângulos,
   elipse, triângulos, polígonos, estrelas, setas, coração, balões de fala e de pensamento,
@@ -48,12 +48,12 @@ O **Remover fundo** tem um passo a mais, descrito abaixo.
   centralizada na imagem.
 - Opções: largura e altura, preenchimento, cor, espessura e cor da borda, raio dos cantos.
 
-![Grade de miniaturas](imagens/grade-de-formas.png)
+![Grade de miniaturas](docs/imagens/grade-de-formas.png)
 
 **Formas > Refazer forma...** redesenha uma forma já criada em outro tamanho, sem
 distorcer. Serve, por exemplo, para alongar uma seta sem esticar a ponta.
 
-![Refazer forma](imagens/refazer-forma.png)
+![Refazer forma](docs/imagens/refazer-forma.png)
 
 ## Remover fundo
 

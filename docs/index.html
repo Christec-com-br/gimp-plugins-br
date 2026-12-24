@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugins em português para o GIMP 3 — tutoriais</title>
+<meta name="description" content="Plugins gratuitos em português para o GIMP 3: remover fundo, trocar fundo, desfocar fundo, contorno e sombra, formas e mais. Tutoriais passo a passo.">
+<link rel="canonical" href="https://gimpplugin.christec.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Plugins em português para o GIMP 3">
+<meta property="og:description" content="Plugins gratuitos em português para o GIMP 3, com tutoriais passo a passo.">
+<meta property="og:url" content="https://gimpplugin.christec.com.br/">
+<meta property="og:image" content="https://gimpplugin.christec.com.br/imagens/formas.png">
+<style>
+:root {
+  --lateral: #1d2430;
+  --lateral-texto: #c9d1dc;
+  --lateral-ativo: #2c3646;
+  --destaque: #e8590c;
+  --destaque-escuro: #c2410c;
+  --fundo: #f3f5f8;
+  --cartao: #ffffff;
+  --borda: #d5dbe3;
+  --texto: #1f2733;
+  --apoio: #5b6675;
+  --codigo: #111827;
+  --largura-lateral: 280px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--fundo);
+}
+body.menu-aberto { overflow: hidden; }
+a { color: var(--destaque-escuro); }
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+
+/* Barra do topo (só no celular) */
+.topo {
+  display: none;
+  position: sticky; top: 0; z-index: 20;
+  align-items: center; gap: 12px;
+  height: 56px; padding: 0 12px;
+  background: var(--lateral); color: #fff;
+}
+.topo strong { font-size: 16px; }
+.botao-icone {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; padding: 0;
+  border: 1px solid #3a4557; border-radius: 8px;
+  background: transparent; color: #fff; font-size: 22px; line-height: 1; cursor: pointer;
+}
+
+/* Menu lateral */
+.lateral {
+  position: fixed; top: 0; left: 0; bottom: 0; z-index: 40;
+  width: var(--largura-lateral);
+  display: flex; flex-direction: column;
+  background: var(--lateral); color: var(--lateral-texto);
+  overflow-y: auto;
+}
+.marca { display: flex; align-items: center; justify-content: space-between; padding: 20px 18px 14px; }
+.marca strong { display: block; color: #fff; font-size: 18px; line-height: 1.25; }
+.marca span { font-size: 13px; }
+.marca .fechar { display: none; }
+.lateral h2 {
+  margin: 14px 18px 6px; font-size: 12px; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; color: #8794a7;
+}
+.lateral nav a {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 18px; color: var(--lateral-texto); text-decoration: none;
+  border-left: 3px solid transparent;
+}
+.lateral nav a:hover { background: var(--lateral-ativo); color: #fff; }
+.lateral nav a.ativo { background: var(--lateral-ativo); color: #fff; border-left-color: var(--destaque); }
+.lateral nav svg { flex: 0 0 20px; width: 20px; height: 20px; }
+.rodape-lateral { margin-top: auto; padding: 16px 18px; font-size: 13px; color: #8794a7; }
+.rodape-lateral a { color: var(--lateral-texto); }
+.cortina { display: none; position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.5); }
+
+/* Conteúdo */
+main { margin-left: var(--largura-lateral); padding: 32px 40px 64px; }
+.pagina { max-width: 1100px; scroll-margin-top: 120px; }
+html.com-js .pagina { display: none; }
+html.com-js .pagina.visivel { display: block; }
+h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.2; }
+.resumo { margin: 0 0 20px; font-size: 18px; color: var(--apoio); }
+.onde {
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin: 0 0 22px; padding: 8px 14px;
+  background: #fff4ec; border: 1px solid #f6c9a8; border-radius: 8px; font-size: 15px;
+}
+.onde b { font-weight: 600; }
+.cartao {
+  margin: 0 0 20px; padding: 22px 24px;
+  background: var(--cartao); border: 1px solid var(--borda); border-radius: 10px;
+}
+.cartao h2 { margin: 0 0 12px; font-size: 19px; }
+.cartao h3 { margin: 18px 0 8px; font-size: 16px; }
+.cartao p { margin: 0 0 12px; }
+.cartao > :last-child { margin-bottom: 0; }
+ol, ul { margin: 0 0 12px; padding-left: 24px; }
+li { margin-bottom: 6px; }
+ol.passos { list-style: none; padding: 0; counter-reset: passo; }
+ol.passos > li { position: relative; margin-bottom: 12px; padding-left: 44px; counter-increment: passo; }
+ol.passos > li::before {
+  content: counter(passo);
+  position: absolute; left: 0; top: -1px;
+  width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--destaque); color: #fff; font-weight: 600; font-size: 15px;
+}
+kbd, .menu-gimp {
+  padding: 1px 7px; border: 1px solid var(--borda); border-radius: 5px;
+  background: #f6f8fa; font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap;
+}
+figure { margin: 16px 0 0; }
+figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--borda); border-radius: 8px; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
+.aviso { padding: 12px 16px; border-left: 4px solid var(--destaque); background: #fff4ec; border-radius: 0 8px 8px 0; }
+.comando { display: flex; align-items: stretch; margin: 0 0 12px; border-radius: 8px; overflow: hidden; }
+.comando code {
+  flex: 1; padding: 12px 14px; overflow-x: auto; white-space: pre;
+  background: var(--codigo); color: #e5e7eb; font: 14px/1.5 Consolas, "Courier New", monospace;
+}
+.comando button {
+  flex: 0 0 auto; min-width: 96px; padding: 0 14px; border: 0; cursor: pointer;
+  background: #374151; color: #fff; font: inherit; font-size: 14px;
+}
+.comando button.copiado { background: #15803d; }
+.botao {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px; border: 1px solid var(--destaque-escuro); border-radius: 8px;
+  background: var(--destaque); color: #fff; font-weight: 600; text-decoration: none;
+}
+.botao:hover { background: var(--destaque-escuro); }
+.botao svg { width: 18px; height: 18px; }
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.grade a {
+  display: flex; gap: 14px; padding: 18px;
+  background: var(--cartao); border: 1px solid var(--borda); border-radius: 10px;
+  color: inherit; text-decoration: none;
+}
+.grade a:hover { border-color: var(--destaque); }
+.grade svg { flex: 0 0 32px; width: 32px; height: 32px; color: var(--destaque); }
+.grade strong { display: block; margin-bottom: 2px; }
+.grade span { font-size: 14px; color: var(--apoio); }
+
+@media (max-width: 860px) {
+  .topo { display: flex; }
+  .lateral { transform: translateX(-100%); transition: transform .2s ease; width: min(86vw, 320px); }
+  body.menu-aberto .lateral { transform: none; }
+  body.menu-aberto .cortina { display: block; }
+  .marca .fechar { display: inline-flex; }
+  main { margin-left: 0; padding: 20px 14px 48px; }
+  h1 { font-size: 24px; }
+  .resumo { font-size: 16px; }
+  .cartao { padding: 18px 16px; }
+  .comando { flex-direction: column; }
+  .comando button { padding: 10px; }
+}
+</style>
+<script>document.documentElement.classList.add('com-js');</script>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-inicio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></symbol>
+  <symbol id="i-instalar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-copiar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="12" height="12" rx="1"/><rect x="9" y="9" width="12" height="12" rx="1"/></symbol>
+  <symbol id="i-forma" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5"/><path d="M14 21l4-8 4 8z"/><rect x="3" y="15" width="7" height="6"/></symbol>
+  <symbol id="i-remover" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 3"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19c1-3 3-4.5 5.500-4.500s4.500 1.500 5.500 4.500"/></symbol>
+  <symbol id="i-contorno" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="4"/><circle cx="11" cy="11" r="8"/><path d="M17.500 19.500a8 8 0 0 0 3-5" opacity=".5"/></symbol>
+  <symbol id="i-trocar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="8" r="1.500"/></symbol>
+  <symbol id="i-desfocar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9" stroke-dasharray="1 4"/></symbol>
+  <symbol id="i-baixar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></symbol>
+</svg>
+
+<header class="topo">
+  <button class="botao-icone" id="abrir-menu" type="button" aria-label="Abrir o menu" aria-controls="lateral" aria-expanded="false">☰</button>
+  <strong>Plugins para o GIMP 3</strong>
+</header>
+
+<aside class="lateral" id="lateral" aria-label="Menu">
+  <div class="marca">
+    <div><strong>Plugins para o GIMP 3</strong><span>em português, com tutoriais</span></div>
+    <button class="botao-icone fechar" id="fechar-menu" type="button" aria-label="Fechar o menu">✕</button>
+  </div>
+  <nav>
+    <h2>Começo</h2>
+    <a href="#inicio"><svg><use href="#i-inicio"/></svg>Início</a>
+    <a href="#instalar"><svg><use href="#i-instalar"/></svg>Como instalar</a>
+    <h2>Plugins</h2>
+    <a href="#remover-fundo"><svg><use href="#i-remover"/></svg>Remover fundo</a>
+    <a href="#trocar-fundo"><svg><use href="#i-trocar"/></svg>Trocar fundo</a>
+    <a href="#desfocar-fundo"><svg><use href="#i-desfocar"/></svg>Desfocar fundo</a>
+    <a href="#contorno-sombra"><svg><use href="#i-contorno"/></svg>Contorno e sombra</a>
+    <a href="#criar-forma"><svg><use href="#i-forma"/></svg>Criar forma</a>
+    <a href="#copiar-geometria"><svg><use href="#i-copiar"/></svg>Copiar tamanho e posição</a>
+  </nav>
+  <div class="rodape-lateral">Software livre, licença GPL v3.<span data-repo-link></span></div>
+</aside>
+<div class="cortina" id="cortina"></div>
+
+<main>
+
+<section class="pagina" id="inicio">
+  <h1>Plugins em português para o GIMP 3</h1>
+  <p class="resumo">Comandos novos para o GIMP, cada um instalado separadamente, com um passo a passo de como usar.</p>
+  <div class="grade">
+    <a href="#remover-fundo"><svg><use href="#i-remover"/></svg><div><strong>Remover fundo</strong><span>Tira o fundo da foto com IA, no próprio computador.</span></div></a>
+    <a href="#trocar-fundo"><svg><use href="#i-trocar"/></svg><div><strong>Trocar fundo</strong><span>Coloca uma cor, um degradê ou uma imagem atrás do assunto.</span></div></a>
+    <a href="#desfocar-fundo"><svg><use href="#i-desfocar"/></svg><div><strong>Desfocar fundo</strong><span>Assunto nítido e fundo borrado, como no modo retrato.</span></div></a>
+    <a href="#contorno-sombra"><svg><use href="#i-contorno"/></svg><div><strong>Contorno e sombra</strong><span>Contorno estilo adesivo e sombra suave.</span></div></a>
+    <a href="#criar-forma"><svg><use href="#i-forma"/></svg><div><strong>Criar forma</strong><span>45 formas, setas, balões e linhas com bordas suaves.</span></div></a>
+    <a href="#copiar-geometria"><svg><use href="#i-copiar"/></svg><div><strong>Copiar tamanho e posição</strong><span>Leva o tamanho e a posição de uma camada para outras.</span></div></a>
+  </div>
+  <div class="cartao" style="margin-top:20px">
+    <h2>Por onde começar</h2>
+    <p>Veja <a href="#instalar">como instalar</a> e depois abra o tutorial do plugin que você quer usar. Os plugins foram testados no GIMP 3.0.2 para Windows.</p>
+  </div>
+</section>
+
+<section class="pagina" id="instalar">
+  <h1>Como instalar</h1>
+  <p class="resumo">Cada plugin é uma pasta que você copia para dentro do GIMP. Instale só os que quiser.</p>
+  <div class="cartao">
+    <h2>Passo a passo</h2>
+    <ol class="passos">
+      <li>Baixe o arquivo <b>.zip</b> do plugin, pelo botão <b>Baixar</b> que fica no tutorial de cada um.</li>
+      <li>Abra a pasta de plugins do GIMP. No Windows, aperte <kbd>Win</kbd> + <kbd>R</kbd>, cole o comando abaixo e confirme:
+        <div class="comando" style="margin-top:10px"><code>explorer "%APPDATA%\GIMP\3.0\plug-ins"</code><button type="button" data-copiar>Copiar</button></div>
+      </li>
+      <li>Descompacte o .zip dentro dessa pasta. Tem de ficar uma pasta com o nome do plugin e, dentro dela, o arquivo <b>.py</b> de mesmo nome. Exemplo: <b>plug-ins\criar-forma\criar-forma.py</b>.</li>
+      <li>Feche e abra o GIMP. O comando novo aparece no menu indicado no tutorial.</li>
+    </ol>
+  </div>
+  <div class="cartao">
+    <h2>Remover fundo: um passo a mais</h2>
+    <p>O Remover fundo usa um modelo de IA que roda fora do GIMP, num ambiente Python próprio. Além de copiar a pasta do plugin, é preciso montar esse ambiente uma única vez. Com o Python instalado (testado com o 3.12), rode os dois comandos abaixo no Prompt de Comando, um de cada vez:</p>
+    <div class="comando"><code>python -m venv "%USERPROFILE%\.gimp-remover-fundo\venv"</code><button type="button" data-copiar>Copiar</button></div>
+    <div class="comando"><code>"%USERPROFILE%\.gimp-remover-fundo\venv\Scripts\pip.exe" install "rembg[cpu]"</code><button type="button" data-copiar>Copiar</button></div>
+    <p>Na primeira vez que o plugin é usado, o modelo (cerca de 170 MB) é baixado sozinho; por isso a primeira execução demora mais.</p>
+    <p class="aviso">Os plugins <a href="#trocar-fundo">Trocar fundo</a> e <a href="#desfocar-fundo">Desfocar fundo</a> usam o Remover fundo por dentro. Para eles funcionarem numa foto que ainda tem o fundo original, o Remover fundo precisa estar instalado.</p>
+  </div>
+</section>
+
+<section class="pagina" id="remover-fundo">
+  <h1>Remover fundo</h1>
+  <p class="resumo">Separa a pessoa ou o objeto do fundo da foto com um clique, usando IA no próprio computador.</p>
+  <p class="onde">No GIMP: <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Remover fundo</b></p>
+  <p data-baixar="remover-fundo"></p>
+  <div class="cartao">
+    <h2>Passo a passo</h2>
+    <ol class="passos">
+      <li>Abra a foto no GIMP.</li>
+      <li>No painel de camadas, clique na camada da foto.</li>
+      <li>Vá em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Remover fundo</b> e aguarde alguns segundos.</li>
+      <li>O fundo fica transparente. Para salvar com transparência, exporte em PNG.</li>
+    </ol>
+  </div>
+  <div class="cartao">
+    <h2>Corrigindo o recorte</h2>
+    <p>Nada é apagado da foto. O recorte é uma <b>máscara</b>: a miniatura preta e branca que aparece ao lado da camada. Branco mostra, preto esconde.</p>
+    <ol class="passos">
+      <li>Clique na miniatura preta e branca da camada.</li>
+      <li>Pegue o Pincel (tecla <kbd>P</kbd>) e aperte <kbd>D</kbd> para deixar o preto como cor de frente.</li>
+      <li>Pinte de preto o que sobrou do fundo. Para trazer de volta algo que sumiu, aperte <kbd>X</kbd> e pinte de branco.</li>
+    </ol>
+    <p>Para desfazer tudo: <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Máscara</b> › <b class="menu-gimp">Excluir máscara de camada</b>.</p>
+  </div>
+  <div class="cartao">
+    <h2>Bom saber</h2>
+    <ul>
+      <li>A primeira vez demora mais, porque o modelo de IA é baixado.</li>
+      <li>A foto não sai do seu computador.</li>
+      <li>Se a camada já tem máscara, o comando avisa em vez de fazer de novo. Exclua a máscara antes para repetir.</li>
+      <li>Este plugin tem <a href="#instalar">um passo a mais na instalação</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="pagina" id="trocar-fundo">
+  <h1>Trocar fundo</h1>
+  <p class="resumo">Coloca uma cor, um degradê ou outra imagem atrás da pessoa ou do objeto.</p>
+  <p class="onde">No GIMP: <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Trocar fundo...</b></p>
+  <p data-baixar="trocar-fundo"></p>
+  <div class="cartao">
+    <h2>Passo a passo</h2>
+    <ol class="passos">
+      <li>Clique na camada com a pessoa ou o objeto. Não precisa remover o fundo antes: se a foto ainda tem o fundo original, ele é removido automaticamente.</li>
+      <li>Vá em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Trocar fundo...</b></li>
+      <li>Escolha o tipo de fundo novo e clique em OK.</li>
+      <li>O fundo entra numa camada chamada <b>Fundo novo</b>, embaixo da sua.</li>
+    </ol>
+  </div>
+  <div class="cartao">
+    <h2>Opções</h2>
+    <ul>
+      <li><b>Cor única:</b> uma cor só.</li>
+      <li><b>Degradê:</b> cor inicial, cor final e direção (de cima para baixo, da esquerda para a direita ou na diagonal).</li>
+      <li><b>Imagem:</b> um arquivo do computador. Ele cobre a tela inteira, centralizado e sem distorcer; o que sobra é cortado.</li>
+    </ul>
+    <p>A janela mostra todos os campos de uma vez. Os que não valem para o tipo escolhido são ignorados.</p>
+  </div>
+  <div class="cartao">
+    <h2>Bom saber</h2>
+    <ul>
+      <li>Rodar de novo na mesma camada troca o fundo anterior pelo novo.</li>
+      <li>Para remover o fundo original automaticamente, o plugin <a href="#remover-fundo">Remover fundo</a> precisa estar instalado.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="pagina" id="desfocar-fundo">
+  <h1>Desfocar fundo</h1>
+  <p class="resumo">Deixa a pessoa nítida e o fundo borrado, como o modo retrato do celular.</p>
+  <p class="onde">No GIMP: <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Desfocar fundo...</b> e <b class="menu-gimp">Atualizar desfoque</b></p>
+  <p data-baixar="desfocar-fundo"></p>
+  <div class="cartao">
+    <h2>Passo a passo</h2>
+    <ol class="passos">
+      <li>Clique na camada com a foto, ainda com o fundo original.</li>
+      <li>Vá em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Desfocar fundo...</b></li>
+      <li>Escolha a intensidade do desfoque (quanto maior, mais borrado) e clique em OK.</li>
+      <li>A pessoa continua nítida na camada da foto, e aparece embaixo uma camada chamada <b>Fundo desfocado</b>.</li>
+    </ol>
+    <p>Para mudar a intensidade, rode o comando de novo: o desfoque anterior é substituído.</p>
+  </div>
+  <div class="cartao">
+    <h2>Quando algo do fundo fica nítido por engano</h2>
+    <p>Às vezes a IA acha que um objeto encostado na pessoa faz parte dela, e ele não desfoca. Dá para corrigir à mão:</p>
+    <ol class="passos">
+      <li>Clique na miniatura preta e branca da camada da foto (a máscara).</li>
+      <li>Pegue o Pincel (tecla <kbd>P</kbd>) e aperte <kbd>D</kbd> para deixar o preto como cor de frente.</li>
+      <li>Pinte de preto o que deve desfocar. Para deixar algo nítido de novo, aperte <kbd>X</kbd> e pinte de branco.</li>
+      <li>Vá em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Atualizar desfoque</b>. O fundo é refeito com a máscara corrigida e a mesma intensidade de antes.</li>
+    </ol>
+    <p>A máscara continua selecionada, então dá para pintar mais um pouco e atualizar de novo.</p>
+  </div>
+  <div class="cartao">
+    <h2>Bom saber</h2>
+    <ul>
+      <li>Precisa do plugin <a href="#remover-fundo">Remover fundo</a> instalado.</li>
+      <li>Use um pincel de borda macia para a emenda não ficar marcada.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="pagina" id="contorno-sombra">
+  <h1>Contorno e sombra</h1>
+  <p class="resumo">Cria um contorno estilo adesivo e uma sombra suave em volta do que está na camada.</p>
+  <p class="onde">No GIMP: <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Contorno e sombra...</b></p>
+  <p data-baixar="contorno-sombra"></p>
+  <div class="cartao">
+    <h2>Passo a passo</h2>
+    <ol class="passos">
+      <li>Clique na camada já recortada (por exemplo, depois do <a href="#remover-fundo">Remover fundo</a>). Sem recorte, o contorno sai em volta do retângulo inteiro.</li>
+      <li>Vá em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Contorno e sombra...</b></li>
+      <li>Ajuste as opções e clique em OK.</li>
+      <li>Aparecem duas camadas novas embaixo da sua: <b>Contorno</b> e <b>Sombra</b>.</li>
+    </ol>
+  </div>
+  <div class="cartao">
+    <h2>Opções</h2>
+    <ul>
+      <li><b>Contorno:</b> liga ou desliga, espessura e cor.</li>
+      <li><b>Sombra:</b> liga ou desliga, deslocamento horizontal e vertical, suavidade, cor e opacidade.</li>
+    </ul>
+    <p>Dá para usar só o contorno ou só a sombra.</p>
+  </div>
+  <div class="cartao">
+    <h2>Bom saber</h2>
+    <ul>
+      <li>Rodar de novo na mesma camada substitui o contorno e a sombra anteriores.</li>
+      <li>O contorno e a sombra não passam da borda da imagem. Se o recorte encosta na borda, aumente a tela antes em <b class="menu-gimp">Imagem</b> › <b class="menu-gimp">Tamanho da tela</b>.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="pagina" id="criar-forma">
+  <h1>Criar forma</h1>
+  <p class="resumo">Desenha formas geométricas, setas, balões e linhas com bordas suaves, escolhidas por miniatura.</p>
+  <p class="onde">No GIMP: <b class="menu-gimp">Formas</b> › <b class="menu-gimp">Criar forma...</b> e <b class="menu-gimp">Refazer forma...</b></p>
+  <p data-baixar="criar-forma"></p>
+  <div class="cartao">
+    <h2>Passo a passo</h2>
+    <ol class="passos">
+      <li>Se quiser definir onde a forma vai ficar, faça uma seleção retangular nessa área. Sem seleção, a forma fica centralizada na imagem.</li>
+      <li>Vá em <b class="menu-gimp">Formas</b> › <b class="menu-gimp">Criar forma...</b> (o menu <b>Formas</b> fica na barra de menus do GIMP).</li>
+      <li>Clique na miniatura da forma que você quer.</li>
+      <li>Ajuste as opções e clique em OK. A forma é desenhada numa camada nova.</li>
+    </ol>
+    <figure><img src="imagens/grade-de-formas.png" alt="Grade com as miniaturas das formas" loading="lazy" width="580" height="305"><figcaption>A grade de miniaturas: passe o mouse para ver o nome de cada forma.</figcaption></figure>
+  </div>
+  <div class="cartao">
+    <h2>Opções</h2>
+    <ul>
+      <li><b>Largura e altura:</b> já vêm preenchidas com o tamanho da seleção; digite outro valor para um tamanho exato.</li>
+      <li><b>Preencher</b> e <b>cor do preenchimento.</b></li>
+      <li><b>Espessura e cor da borda:</b> nas linhas, valem como espessura e cor da própria linha. Espessura 0 tira a borda.</li>
+      <li><b>Raio dos cantos:</b> usado no retângulo arredondado e no balão de fala.</li>
+    </ul>
+  </div>
+  <div class="cartao">
+    <h2>Formas disponíveis</h2>
+    <p>São 45: retângulos, elipse, triângulos, polígonos, estrelas, setas, coração, gota, lua, raio, balões de fala e de pensamento, linhas e linhas com seta.</p>
+    <figure><img src="imagens/formas.png" alt="Todas as formas disponíveis" loading="lazy"><figcaption>Todas as formas, desenhadas pelo plugin.</figcaption></figure>
+  </div>
+  <div class="cartao">
+    <h2>Refazer forma: mudar o tamanho sem distorcer</h2>
+    <p>Esticar uma seta com a ferramenta de redimensionar deforma a ponta. O Refazer forma redesenha a forma no tamanho novo, com as proporções certas.</p>
+    <ol class="passos">
+      <li>Clique na camada de uma forma criada pelo plugin.</li>
+      <li>Vá em <b class="menu-gimp">Formas</b> › <b class="menu-gimp">Refazer forma...</b></li>
+      <li>A janela abre com as opções que a forma já tinha. Mude a largura, a altura, as cores ou até a forma, e clique em OK.</li>
+    </ol>
+    <p>Se você já esticou a camada com a ferramenta de redimensionar, o Refazer forma usa o tamanho atual dela e redesenha sem distorção.</p>
+    <figure><img src="imagens/refazer-forma.png" alt="Setas esticadas e depois refeitas sem distorção" loading="lazy"><figcaption>Formas esticadas e, depois, refeitas no mesmo tamanho.</figcaption></figure>
+  </div>
+</section>
+
+<section class="pagina" id="copiar-geometria">
+  <h1>Copiar tamanho e posição</h1>
+  <p class="resumo">Leva o tamanho e a posição de uma camada para outras, sem digitar números.</p>
+  <p class="onde">No GIMP: <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Copiar tamanho e posição</b> e <b class="menu-gimp">Colar tamanho e posição</b></p>
+  <p data-baixar="copiar-geometria"></p>
+  <div class="cartao">
+    <h2>Passo a passo</h2>
+    <ol class="passos">
+      <li>Clique na camada que está do jeito certo.</li>
+      <li>Vá em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Copiar tamanho e posição</b>.</li>
+      <li>Clique na camada que deve ficar igual. Pode selecionar várias de uma vez.</li>
+      <li>Vá em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Colar tamanho e posição</b>.</li>
+    </ol>
+  </div>
+  <div class="cartao">
+    <h2>Bom saber</h2>
+    <ul>
+      <li>Os dois comandos ficam no fim do menu Camada.</li>
+      <li>O que foi copiado fica guardado: dá para colar em outra imagem aberta.</li>
+      <li>A camada de destino é redimensionada para o tamanho copiado, mesmo que a proporção seja outra.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function () {
+  // Endereço do repositório no GitHub. Vazio = os botões de baixar não aparecem.
+  var REPOSITORIO = '';
+
+  var paginas = Array.prototype.slice.call(document.querySelectorAll('.pagina'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.lateral nav a'));
+  var titulo = 'Plugins em português para o GIMP 3';
+
+  function mostrar() {
+    var id = location.hash.replace('#', '');
+    var alvo = document.getElementById(id);
+    if (!alvo || !alvo.classList.contains('pagina')) { alvo = paginas[0]; }
+    paginas.forEach(function (p) { p.classList.toggle('visivel', p === alvo); });
+    links.forEach(function (a) {
+      var ativo = a.getAttribute('href') === '#' + alvo.id;
+      a.classList.toggle('ativo', ativo);
+      if (ativo) { a.setAttribute('aria-current', 'page'); } else { a.removeAttribute('aria-current'); }
+    });
+    document.title = alvo.id === 'inicio' ? titulo + ' — tutoriais'
+                                           : alvo.querySelector('h1').textContent + ' — ' + titulo;
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', mostrar);
+  mostrar();
+
+  // Menu retrátil (celular)
+  var abrir = document.getElementById('abrir-menu');
+  function menu(aberto) {
+    document.body.classList.toggle('menu-aberto', aberto);
+    abrir.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+  }
+  abrir.addEventListener('click', function () { menu(true); });
+  document.getElementById('fechar-menu').addEventListener('click', function () { menu(false); });
+  document.getElementById('cortina').addEventListener('click', function () { menu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { menu(false); } });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (a) { menu(false); }
+  });
+
+  // Botões "Copiar"
+  document.querySelectorAll('[data-copiar]').forEach(function (botao) {
+    botao.addEventListener('click', function () {
+      var texto = botao.parentNode.querySelector('code').textContent;
+      var feito = function () {
+        botao.textContent = 'Copiado ✓';
+        botao.classList.add('copiado');
+        setTimeout(function () { botao.textContent = 'Copiar'; botao.classList.remove('copiado'); }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(feito);
+      } else {
+        var campo = document.createElement('textarea');
+        campo.value = texto; document.body.appendChild(campo); campo.select();
+        document.execCommand('copy'); document.body.removeChild(campo); feito();
+      }
+    });
+  });
+
+  // Botões de baixar e link do repositório: só aparecem quando o repositório existir.
+  if (REPOSITORIO) {
+    document.querySelectorAll('[data-baixar]').forEach(function (p) {
+      var a = document.createElement('a');
+      a.className = 'botao';
+      a.href = REPOSITORIO + '/releases/latest/download/' + p.getAttribute('data-baixar') + '.zip';
+      a.innerHTML = '<svg><use href="#i-baixar"/></svg>Baixar este plugin';
+      p.appendChild(a);
+    });
+    document.querySelectorAll('[data-repo-link]').forEach(function (s) {
+      s.innerHTML = ' <a href="' + REPOSITORIO + '">Código no GitHub</a>';
+    });
+  } else {
+    document.querySelectorAll('[data-baixar]').forEach(function (p) { p.remove(); });
+  }
+})();
+</script>
+</body>
+</html>
