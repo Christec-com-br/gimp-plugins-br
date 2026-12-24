@@ -13,6 +13,7 @@ Testados no GIMP 3.0.2 para Windows.
 | [Criar forma](criar-forma) | Formas > Criar forma... / Refazer forma... | Desenha formas geométricas, setas, balões e linhas com bordas suaves, escolhidas por miniatura. |
 | [Remover fundo](remover-fundo) | Camada > Remover fundo | Remove o fundo da camada com IA, rodando no próprio computador. |
 | [Contorno e sombra](contorno-sombra) | Camada > Contorno e sombra... | Cria um contorno estilo adesivo e uma sombra suave em volta do que está na camada. |
+| [Trocar fundo](trocar-fundo) | Camada > Trocar fundo... | Coloca uma cor, um degradê ou uma imagem como fundo novo atrás da camada. |
 
 ## Como instalar um plugin
 
@@ -82,6 +83,18 @@ automaticamente; por isso a primeira execução demora mais.
 3. O contorno e a sombra são criados em camadas próprias, embaixo da camada selecionada.
 
 Rodar de novo na mesma camada substitui o contorno e a sombra anteriores.
+
+## Trocar fundo
+
+1. Selecione a camada com o assunto.
+2. Use **Camada > Trocar fundo...** e escolha o fundo novo: cor única, degradê (duas cores
+   e direção) ou imagem (um arquivo do computador).
+3. O fundo novo é criado numa camada própria, embaixo da camada selecionada. A imagem
+   escolhida cobre a tela inteira, centralizada e sem distorcer.
+
+Se a camada ainda tem o fundo original, ele é removido antes; para isso o plugin
+**Remover fundo** precisa estar instalado. Rodar de novo na mesma camada substitui o
+fundo anterior.
 
 ## Licença
 
