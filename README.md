@@ -14,6 +14,7 @@ Testados no GIMP 3.0.2 para Windows.
 | [Remover fundo](remover-fundo) | Camada > Remover fundo | Remove o fundo da camada com IA, rodando no próprio computador. |
 | [Contorno e sombra](contorno-sombra) | Camada > Contorno e sombra... | Cria um contorno estilo adesivo e uma sombra suave em volta do que está na camada. |
 | [Trocar fundo](trocar-fundo) | Camada > Trocar fundo... | Coloca uma cor, um degradê ou uma imagem como fundo novo atrás da camada. |
+| [Desfocar fundo](desfocar-fundo) | Camada > Desfocar fundo... | Deixa o fundo desfocado e o assunto nítido, como no modo retrato. |
 
 ## Como instalar um plugin
 
@@ -95,6 +96,16 @@ Rodar de novo na mesma camada substitui o contorno e a sombra anteriores.
 Se a camada ainda tem o fundo original, ele é removido antes; para isso o plugin
 **Remover fundo** precisa estar instalado. Rodar de novo na mesma camada substitui o
 fundo anterior.
+
+## Desfocar fundo
+
+1. Selecione a camada com a foto.
+2. Use **Camada > Desfocar fundo...** e escolha a intensidade do desfoque.
+3. O assunto continua nítido (separado por máscara de camada) e o fundo desfocado entra
+   numa camada própria, embaixo.
+
+Precisa do plugin **Remover fundo** instalado. Rodar de novo na mesma camada substitui o
+desfoque anterior.
 
 ## Licença
 
