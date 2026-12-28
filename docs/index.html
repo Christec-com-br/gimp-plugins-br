@@ -151,6 +151,16 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
 }
 .botao:hover { background: var(--destaque-escuro); }
 .botao svg { width: 18px; height: 18px; }
+button.botao { font: inherit; font-weight: 600; cursor: pointer; }
+.botao.secundario { background: #fff; color: var(--destaque-escuro); }
+.botao.secundario:hover { background: #fff4ec; }
+.botao .seta { transition: transform .15s ease; }
+.botao[aria-expanded="true"] .seta { transform: rotate(180deg); }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 20px; }
+@media (max-width: 600px) { .acoes .botao { flex: 1 1 100%; justify-content: center; } }
+.instalar { border-color: #f6c9a8; }
+html.com-js .instalar:not(.aberto) { display: none; }
+html:not(.com-js) [data-abrir] { display: none; }
 .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
 .grade a {
   display: flex; gap: 14px; padding: 18px;
@@ -182,7 +192,8 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <symbol id="i-inicio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></symbol>
-  <symbol id="i-instalar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-passos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10"/><path d="M10 12h10"/><path d="M10 18h10"/><path d="M4 6l1 1 2-2"/><path d="M4 12l1 1 2-2"/><path d="M4 18l1 1 2-2"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-copiar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="12" height="12" rx="1"/><rect x="9" y="9" width="12" height="12" rx="1"/></symbol>
   <symbol id="i-forma" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5"/><path d="M14 21l4-8 4 8z"/><rect x="3" y="15" width="7" height="6"/></symbol>
   <symbol id="i-remover" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 3"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19c1-3 3-4.5 5.500-4.500s4.500 1.500 5.500 4.500"/></symbol>
@@ -206,7 +217,6 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
   <nav>
     <h2>Começo</h2>
     <a href="#inicio"><svg><use href="#i-inicio"/></svg>Início</a>
-    <a href="#instalar"><svg><use href="#i-instalar"/></svg>Como instalar</a>
     <h2>Plugins</h2>
     <a href="#remover-fundo"><svg><use href="#i-remover"/></svg>Remover fundo</a>
     <a href="#trocar-fundo"><svg><use href="#i-trocar"/></svg>Trocar fundo</a>
@@ -236,44 +246,7 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
   </div>
   <div class="cartao" style="margin-top:20px">
     <h2>Por onde começar</h2>
-    <p>Veja <a href="#instalar">como instalar</a> e depois abra o tutorial do plugin que você quer usar. Os plugins foram testados no GIMP 3.0.2 para Windows.</p>
-  </div>
-</section>
-
-<section class="pagina" id="instalar">
-  <h1>Como instalar</h1>
-  <p class="resumo">Cada plugin é uma pasta que você copia para dentro do GIMP. Instale só os que quiser.</p>
-  <div class="cartao">
-    <h2>Passo a passo</h2>
-    <ol class="passos">
-      <li>Baixe o arquivo <b>.zip</b> do plugin, pelo botão <b>Baixar</b> que fica no tutorial de cada um.</li>
-      <li>Abra a pasta de plugins do GIMP. No Windows, aperte <kbd>Win</kbd> + <kbd>R</kbd>, cole o comando abaixo e confirme:
-        <div class="comando" style="margin-top:10px"><code>explorer "%APPDATA%\GIMP\3.0\plug-ins"</code><button type="button" data-copiar>Copiar</button></div>
-      </li>
-      <li>Abra o .zip e copie a pasta que está dentro dele para essa pasta de plugins. Tem de ficar uma pasta com o nome do plugin e, dentro dela, o arquivo <b>.py</b> de mesmo nome. Exemplo: <b>plug-ins\criar-forma\criar-forma.py</b>.</li>
-      <li>Feche e abra o GIMP. O comando novo aparece no menu indicado no tutorial.</li>
-    </ol>
-  </div>
-  <div class="cartao">
-    <h2>Remover fundo: um passo a mais</h2>
-    <p>O Remover fundo usa um modelo de IA que roda fora do GIMP, num ambiente Python próprio. Além de copiar a pasta do plugin, é preciso montar esse ambiente uma única vez. Com o Python instalado (testado com o 3.12), rode os dois comandos abaixo no Prompt de Comando, um de cada vez:</p>
-    <div class="comando"><code>python -m venv "%USERPROFILE%\.gimp-remover-fundo\venv"</code><button type="button" data-copiar>Copiar</button></div>
-    <div class="comando"><code>"%USERPROFILE%\.gimp-remover-fundo\venv\Scripts\pip.exe" install "rembg[cpu]"</code><button type="button" data-copiar>Copiar</button></div>
-    <p>Na primeira vez que o plugin é usado, o modelo (cerca de 170 MB) é baixado sozinho; por isso a primeira execução demora mais.</p>
-    <p class="aviso">Os plugins <a href="#trocar-fundo">Trocar fundo</a> e <a href="#desfocar-fundo">Desfocar fundo</a> usam o Remover fundo por dentro. Para eles funcionarem numa foto que ainda tem o fundo original, o Remover fundo precisa estar instalado.</p>
-  </div>
-  <div class="cartao">
-    <h2>Aumentar resolução: um passo a mais</h2>
-    <p>O Aumentar resolução usa o Real-ESRGAN, um programa de IA de código aberto que roda na placa de vídeo, fora do GIMP. Além de copiar a pasta do plugin, é preciso instalar esse programa uma única vez:</p>
-    <ol class="passos">
-      <li>Baixe o arquivo <b>realesrgan-ncnn-vulkan-20220424-windows.zip</b> (43 MB) na <a href="https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0" rel="noopener">página oficial do Real-ESRGAN</a>.</li>
-      <li>No Prompt de Comando, rode os dois comandos abaixo, um de cada vez. O primeiro cria a pasta do programa e o segundo abre essa pasta:
-        <div class="comando" style="margin-top:10px"><code>mkdir "%USERPROFILE%\.gimp-aumentar-resolucao"</code><button type="button" data-copiar>Copiar</button></div>
-        <div class="comando"><code>explorer "%USERPROFILE%\.gimp-aumentar-resolucao"</code><button type="button" data-copiar>Copiar</button></div>
-      </li>
-      <li>Abra o .zip e copie tudo o que está dentro dele para essa pasta. O arquivo <b>realesrgan-ncnn-vulkan.exe</b> e a pasta <b>models</b> têm de ficar diretamente nela.</li>
-    </ol>
-    <p class="aviso">O programa precisa de uma placa de vídeo com suporte a Vulkan e com o driver atualizado.</p>
+    <p>Abra o tutorial do plugin que você quer usar. O botão de baixar e o passo a passo da instalação ficam no começo de cada um. Os plugins foram testados no GIMP 3.0.2 para Windows.</p>
   </div>
 </section>
 
@@ -281,7 +254,26 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
   <h1>Remover fundo</h1>
   <p class="resumo">Separa a pessoa ou o objeto do fundo da foto com um clique, usando IA no próprio computador.</p>
   <p class="onde">No GIMP: <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Remover fundo</b></p>
-  <p data-baixar="remover-fundo"></p>
+  <div class="acoes">
+    <a class="botao" href="https://github.com/Christec-com-br/gimp-plugins-br/releases/latest/download/remover-fundo.zip"><svg><use href="#i-baixar"/></svg>Baixar este plugin</a>
+    <button class="botao secundario" type="button" data-abrir aria-expanded="false" aria-controls="instalar-remover-fundo"><svg><use href="#i-passos"/></svg>Como instalar<svg class="seta"><use href="#i-seta"/></svg></button>
+  </div>
+  <div class="cartao instalar" id="instalar-remover-fundo">
+    <h2>Como instalar</h2>
+    <ol class="passos">
+      <li>Baixe o arquivo <b>remover-fundo.zip</b> pelo botão <b>Baixar este plugin</b>, logo acima.</li>
+      <li>Abra a pasta de plugins do GIMP. No Windows, aperte <kbd>Win</kbd> + <kbd>R</kbd>, cole o comando abaixo e confirme:
+        <div class="comando" style="margin-top:10px"><code>explorer "%APPDATA%\GIMP\3.0\plug-ins"</code><button type="button" data-copiar>Copiar</button></div>
+      </li>
+      <li>Abra o .zip e copie a pasta <b>remover-fundo</b> que está dentro dele para essa pasta de plugins. Tem de ficar assim: <b>plug-ins\remover-fundo\remover-fundo.py</b>.</li>
+      <li>Monte o ambiente da IA, que roda fora do GIMP. É uma vez só. Com o Python instalado (testado com o 3.12), rode os dois comandos abaixo no Prompt de Comando, um de cada vez:
+        <div class="comando" style="margin-top:10px"><code>python -m venv "%USERPROFILE%\.gimp-remover-fundo\venv"</code><button type="button" data-copiar>Copiar</button></div>
+        <div class="comando"><code>"%USERPROFILE%\.gimp-remover-fundo\venv\Scripts\pip.exe" install "rembg[cpu]"</code><button type="button" data-copiar>Copiar</button></div>
+        Na primeira vez que o plugin é usado, o modelo (cerca de 170 MB) é baixado sozinho; por isso a primeira execução demora mais.
+      </li>
+      <li>Feche e abra o GIMP. O comando aparece em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Remover fundo</b>.</li>
+    </ol>
+  </div>
   <div class="cartao">
     <h2>Antes e depois</h2>
     <figure class="antes-depois">
@@ -315,7 +307,7 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
       <li>A primeira vez demora mais, porque o modelo de IA é baixado.</li>
       <li>A foto não sai do seu computador.</li>
       <li>Se a camada já tem máscara, o comando avisa em vez de fazer de novo. Exclua a máscara antes para repetir.</li>
-      <li>Este plugin tem <a href="#instalar">um passo a mais na instalação</a>.</li>
+      <li>A instalação tem passos a mais: veja em <b>Como instalar</b>, no começo desta página.</li>
     </ul>
   </div>
 </section>
@@ -324,7 +316,28 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
   <h1>Trocar fundo</h1>
   <p class="resumo">Coloca uma cor, um degradê ou outra imagem atrás da pessoa ou do objeto.</p>
   <p class="onde">No GIMP: <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Trocar fundo...</b></p>
-  <p data-baixar="trocar-fundo"></p>
+  <div class="acoes">
+    <a class="botao" href="https://github.com/Christec-com-br/gimp-plugins-br/releases/latest/download/trocar-fundo.zip"><svg><use href="#i-baixar"/></svg>Baixar este plugin</a>
+    <button class="botao secundario" type="button" data-abrir aria-expanded="false" aria-controls="instalar-trocar-fundo"><svg><use href="#i-passos"/></svg>Como instalar<svg class="seta"><use href="#i-seta"/></svg></button>
+  </div>
+  <div class="cartao instalar" id="instalar-trocar-fundo">
+    <h2>Como instalar</h2>
+    <ol class="passos">
+      <li>Baixe o arquivo <b>trocar-fundo.zip</b> pelo botão <b>Baixar este plugin</b>, logo acima.</li>
+      <li>Abra a pasta de plugins do GIMP. No Windows, aperte <kbd>Win</kbd> + <kbd>R</kbd>, cole o comando abaixo e confirme:
+        <div class="comando" style="margin-top:10px"><code>explorer "%APPDATA%\GIMP\3.0\plug-ins"</code><button type="button" data-copiar>Copiar</button></div>
+      </li>
+      <li>Abra o .zip e copie a pasta <b>trocar-fundo</b> que está dentro dele para essa pasta de plugins. Tem de ficar assim: <b>plug-ins\trocar-fundo\trocar-fundo.py</b>.</li>
+      <li>Instale também o <b>Remover fundo</b>, que este plugin usa por dentro quando a foto ainda tem o fundo original. Baixe o <a href="https://github.com/Christec-com-br/gimp-plugins-br/releases/latest/download/remover-fundo.zip">remover-fundo.zip</a> e copie a pasta <b>remover-fundo</b> que está dentro dele para a mesma pasta de plugins.</li>
+      <li>Monte o ambiente da IA do Remover fundo, que roda fora do GIMP. É uma vez só. Com o Python instalado (testado com o 3.12), rode os dois comandos abaixo no Prompt de Comando, um de cada vez:
+        <div class="comando" style="margin-top:10px"><code>python -m venv "%USERPROFILE%\.gimp-remover-fundo\venv"</code><button type="button" data-copiar>Copiar</button></div>
+        <div class="comando"><code>"%USERPROFILE%\.gimp-remover-fundo\venv\Scripts\pip.exe" install "rembg[cpu]"</code><button type="button" data-copiar>Copiar</button></div>
+        Na primeira vez que o plugin é usado, o modelo (cerca de 170 MB) é baixado sozinho; por isso a primeira execução demora mais.
+      </li>
+      <li>Feche e abra o GIMP. O comando aparece em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Trocar fundo...</b>.</li>
+    </ol>
+    <p class="aviso">Se o Remover fundo já está instalado, pule os passos 4 e 5.</p>
+  </div>
   <div class="cartao">
     <h2>Antes e depois</h2>
     <figure class="antes-depois">
@@ -365,7 +378,28 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
   <h1>Desfocar fundo</h1>
   <p class="resumo">Deixa a pessoa nítida e o fundo borrado, como o modo retrato do celular.</p>
   <p class="onde">No GIMP: <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Desfocar fundo...</b> e <b class="menu-gimp">Atualizar desfoque</b></p>
-  <p data-baixar="desfocar-fundo"></p>
+  <div class="acoes">
+    <a class="botao" href="https://github.com/Christec-com-br/gimp-plugins-br/releases/latest/download/desfocar-fundo.zip"><svg><use href="#i-baixar"/></svg>Baixar este plugin</a>
+    <button class="botao secundario" type="button" data-abrir aria-expanded="false" aria-controls="instalar-desfocar-fundo"><svg><use href="#i-passos"/></svg>Como instalar<svg class="seta"><use href="#i-seta"/></svg></button>
+  </div>
+  <div class="cartao instalar" id="instalar-desfocar-fundo">
+    <h2>Como instalar</h2>
+    <ol class="passos">
+      <li>Baixe o arquivo <b>desfocar-fundo.zip</b> pelo botão <b>Baixar este plugin</b>, logo acima.</li>
+      <li>Abra a pasta de plugins do GIMP. No Windows, aperte <kbd>Win</kbd> + <kbd>R</kbd>, cole o comando abaixo e confirme:
+        <div class="comando" style="margin-top:10px"><code>explorer "%APPDATA%\GIMP\3.0\plug-ins"</code><button type="button" data-copiar>Copiar</button></div>
+      </li>
+      <li>Abra o .zip e copie a pasta <b>desfocar-fundo</b> que está dentro dele para essa pasta de plugins. Tem de ficar assim: <b>plug-ins\desfocar-fundo\desfocar-fundo.py</b>.</li>
+      <li>Instale também o <b>Remover fundo</b>, que este plugin usa por dentro quando a foto ainda tem o fundo original. Baixe o <a href="https://github.com/Christec-com-br/gimp-plugins-br/releases/latest/download/remover-fundo.zip">remover-fundo.zip</a> e copie a pasta <b>remover-fundo</b> que está dentro dele para a mesma pasta de plugins.</li>
+      <li>Monte o ambiente da IA do Remover fundo, que roda fora do GIMP. É uma vez só. Com o Python instalado (testado com o 3.12), rode os dois comandos abaixo no Prompt de Comando, um de cada vez:
+        <div class="comando" style="margin-top:10px"><code>python -m venv "%USERPROFILE%\.gimp-remover-fundo\venv"</code><button type="button" data-copiar>Copiar</button></div>
+        <div class="comando"><code>"%USERPROFILE%\.gimp-remover-fundo\venv\Scripts\pip.exe" install "rembg[cpu]"</code><button type="button" data-copiar>Copiar</button></div>
+        Na primeira vez que o plugin é usado, o modelo (cerca de 170 MB) é baixado sozinho; por isso a primeira execução demora mais.
+      </li>
+      <li>Feche e abra o GIMP. O comando aparece em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Desfocar fundo...</b>.</li>
+    </ol>
+    <p class="aviso">Se o Remover fundo já está instalado, pule os passos 4 e 5.</p>
+  </div>
   <div class="cartao">
     <h2>Antes e depois</h2>
     <figure class="antes-depois">
@@ -408,7 +442,28 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
   <h1>Aumentar resolução</h1>
   <p class="resumo">Amplia a imagem 2, 3 ou 4 vezes e recria os detalhes com IA, em vez de só esticar os pixels.</p>
   <p class="onde">No GIMP: <b class="menu-gimp">Imagem</b> › <b class="menu-gimp">Aumentar resolução...</b></p>
-  <p data-baixar="aumentar-resolucao"></p>
+  <div class="acoes">
+    <a class="botao" href="https://github.com/Christec-com-br/gimp-plugins-br/releases/latest/download/aumentar-resolucao.zip"><svg><use href="#i-baixar"/></svg>Baixar este plugin</a>
+    <button class="botao secundario" type="button" data-abrir aria-expanded="false" aria-controls="instalar-aumentar-resolucao"><svg><use href="#i-passos"/></svg>Como instalar<svg class="seta"><use href="#i-seta"/></svg></button>
+  </div>
+  <div class="cartao instalar" id="instalar-aumentar-resolucao">
+    <h2>Como instalar</h2>
+    <ol class="passos">
+      <li>Baixe o arquivo <b>aumentar-resolucao.zip</b> pelo botão <b>Baixar este plugin</b>, logo acima.</li>
+      <li>Abra a pasta de plugins do GIMP. No Windows, aperte <kbd>Win</kbd> + <kbd>R</kbd>, cole o comando abaixo e confirme:
+        <div class="comando" style="margin-top:10px"><code>explorer "%APPDATA%\GIMP\3.0\plug-ins"</code><button type="button" data-copiar>Copiar</button></div>
+      </li>
+      <li>Abra o .zip e copie a pasta <b>aumentar-resolucao</b> que está dentro dele para essa pasta de plugins. Tem de ficar assim: <b>plug-ins\aumentar-resolucao\aumentar-resolucao.py</b>.</li>
+      <li>Baixe o Real-ESRGAN, o programa de IA de código aberto que este plugin usa e que roda na placa de vídeo, fora do GIMP. É uma vez só: o arquivo <b>realesrgan-ncnn-vulkan-20220424-windows.zip</b> (43 MB), na <a href="https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0" rel="noopener">página oficial do Real-ESRGAN</a>.</li>
+      <li>No Prompt de Comando, rode os dois comandos abaixo, um de cada vez. O primeiro cria a pasta do programa e o segundo abre essa pasta:
+        <div class="comando" style="margin-top:10px"><code>mkdir "%USERPROFILE%\.gimp-aumentar-resolucao"</code><button type="button" data-copiar>Copiar</button></div>
+        <div class="comando"><code>explorer "%USERPROFILE%\.gimp-aumentar-resolucao"</code><button type="button" data-copiar>Copiar</button></div>
+      </li>
+      <li>Abra o .zip do Real-ESRGAN e copie tudo o que está dentro dele para essa pasta. O arquivo <b>realesrgan-ncnn-vulkan.exe</b> e a pasta <b>models</b> têm de ficar diretamente nela.</li>
+      <li>Feche e abra o GIMP. O comando aparece em <b class="menu-gimp">Imagem</b> › <b class="menu-gimp">Aumentar resolução...</b>.</li>
+    </ol>
+    <p class="aviso">O Real-ESRGAN precisa de uma placa de vídeo com suporte a Vulkan e com o driver atualizado.</p>
+  </div>
   <div class="cartao">
     <h2>Ampliação comum e com o plugin</h2>
     <figure class="antes-depois">
@@ -441,7 +496,7 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
       <li>Precisa de uma placa de vídeo com suporte a Vulkan. Numa NVIDIA RTX 3050, uma foto de 1248 × 832 px leva cerca de 16 segundos.</li>
       <li>Camadas com mais de 8 megapixels (algo como 3400 × 2300 px) não são aceitas.</li>
       <li>A imagem não sai do seu computador.</li>
-      <li>Este plugin tem <a href="#instalar">um passo a mais na instalação</a>.</li>
+      <li>A instalação tem passos a mais: veja em <b>Como instalar</b>, no começo desta página.</li>
     </ul>
   </div>
 </section>
@@ -450,7 +505,21 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
   <h1>Contorno e sombra</h1>
   <p class="resumo">Cria um contorno estilo adesivo e uma sombra suave em volta do que está na camada.</p>
   <p class="onde">No GIMP: <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Contorno e sombra...</b></p>
-  <p data-baixar="contorno-sombra"></p>
+  <div class="acoes">
+    <a class="botao" href="https://github.com/Christec-com-br/gimp-plugins-br/releases/latest/download/contorno-sombra.zip"><svg><use href="#i-baixar"/></svg>Baixar este plugin</a>
+    <button class="botao secundario" type="button" data-abrir aria-expanded="false" aria-controls="instalar-contorno-sombra"><svg><use href="#i-passos"/></svg>Como instalar<svg class="seta"><use href="#i-seta"/></svg></button>
+  </div>
+  <div class="cartao instalar" id="instalar-contorno-sombra">
+    <h2>Como instalar</h2>
+    <ol class="passos">
+      <li>Baixe o arquivo <b>contorno-sombra.zip</b> pelo botão <b>Baixar este plugin</b>, logo acima.</li>
+      <li>Abra a pasta de plugins do GIMP. No Windows, aperte <kbd>Win</kbd> + <kbd>R</kbd>, cole o comando abaixo e confirme:
+        <div class="comando" style="margin-top:10px"><code>explorer "%APPDATA%\GIMP\3.0\plug-ins"</code><button type="button" data-copiar>Copiar</button></div>
+      </li>
+      <li>Abra o .zip e copie a pasta <b>contorno-sombra</b> que está dentro dele para essa pasta de plugins. Tem de ficar assim: <b>plug-ins\contorno-sombra\contorno-sombra.py</b>.</li>
+      <li>Feche e abra o GIMP. O comando aparece em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Contorno e sombra...</b>.</li>
+    </ol>
+  </div>
   <div class="cartao">
     <h2>Passo a passo</h2>
     <ol class="passos">
@@ -482,7 +551,21 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
   <h1>Criar forma</h1>
   <p class="resumo">Desenha formas geométricas, setas, balões e linhas com bordas suaves, escolhidas por miniatura.</p>
   <p class="onde">No GIMP: <b class="menu-gimp">Formas</b> › <b class="menu-gimp">Criar forma...</b> e <b class="menu-gimp">Refazer forma...</b></p>
-  <p data-baixar="criar-forma"></p>
+  <div class="acoes">
+    <a class="botao" href="https://github.com/Christec-com-br/gimp-plugins-br/releases/latest/download/criar-forma.zip"><svg><use href="#i-baixar"/></svg>Baixar este plugin</a>
+    <button class="botao secundario" type="button" data-abrir aria-expanded="false" aria-controls="instalar-criar-forma"><svg><use href="#i-passos"/></svg>Como instalar<svg class="seta"><use href="#i-seta"/></svg></button>
+  </div>
+  <div class="cartao instalar" id="instalar-criar-forma">
+    <h2>Como instalar</h2>
+    <ol class="passos">
+      <li>Baixe o arquivo <b>criar-forma.zip</b> pelo botão <b>Baixar este plugin</b>, logo acima.</li>
+      <li>Abra a pasta de plugins do GIMP. No Windows, aperte <kbd>Win</kbd> + <kbd>R</kbd>, cole o comando abaixo e confirme:
+        <div class="comando" style="margin-top:10px"><code>explorer "%APPDATA%\GIMP\3.0\plug-ins"</code><button type="button" data-copiar>Copiar</button></div>
+      </li>
+      <li>Abra o .zip e copie a pasta <b>criar-forma</b> que está dentro dele para essa pasta de plugins. Tem de ficar assim: <b>plug-ins\criar-forma\criar-forma.py</b>.</li>
+      <li>Feche e abra o GIMP. O comando aparece em <b class="menu-gimp">Formas</b> › <b class="menu-gimp">Criar forma...</b>.</li>
+    </ol>
+  </div>
   <div class="cartao">
     <h2>Passo a passo</h2>
     <ol class="passos">
@@ -524,7 +607,21 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
   <h1>Copiar tamanho e posição</h1>
   <p class="resumo">Leva o tamanho e a posição de uma camada para outras, sem digitar números.</p>
   <p class="onde">No GIMP: <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Copiar tamanho e posição</b> e <b class="menu-gimp">Colar tamanho e posição</b></p>
-  <p data-baixar="copiar-geometria"></p>
+  <div class="acoes">
+    <a class="botao" href="https://github.com/Christec-com-br/gimp-plugins-br/releases/latest/download/copiar-geometria.zip"><svg><use href="#i-baixar"/></svg>Baixar este plugin</a>
+    <button class="botao secundario" type="button" data-abrir aria-expanded="false" aria-controls="instalar-copiar-geometria"><svg><use href="#i-passos"/></svg>Como instalar<svg class="seta"><use href="#i-seta"/></svg></button>
+  </div>
+  <div class="cartao instalar" id="instalar-copiar-geometria">
+    <h2>Como instalar</h2>
+    <ol class="passos">
+      <li>Baixe o arquivo <b>copiar-geometria.zip</b> pelo botão <b>Baixar este plugin</b>, logo acima.</li>
+      <li>Abra a pasta de plugins do GIMP. No Windows, aperte <kbd>Win</kbd> + <kbd>R</kbd>, cole o comando abaixo e confirme:
+        <div class="comando" style="margin-top:10px"><code>explorer "%APPDATA%\GIMP\3.0\plug-ins"</code><button type="button" data-copiar>Copiar</button></div>
+      </li>
+      <li>Abra o .zip e copie a pasta <b>copiar-geometria</b> que está dentro dele para essa pasta de plugins. Tem de ficar assim: <b>plug-ins\copiar-geometria\copiar-geometria.py</b>.</li>
+      <li>Feche e abra o GIMP. O comando aparece em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Copiar tamanho e posição</b>.</li>
+    </ol>
+  </div>
   <div class="cartao">
     <h2>Passo a passo</h2>
     <ol class="passos">
@@ -548,7 +645,7 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
 
 <script>
 (function () {
-  // Endereço do repositório no GitHub. Vazio = os botões de baixar não aparecem.
+  // Endereço do repositório no GitHub.
   var REPOSITORIO = 'https://github.com/Christec-com-br/gimp-plugins-br';
 
   var paginas = Array.prototype.slice.call(document.querySelectorAll('.pagina'));
@@ -606,21 +703,18 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
     });
   });
 
-  // Botões de baixar e link do repositório: só aparecem quando o repositório existir.
-  if (REPOSITORIO) {
-    document.querySelectorAll('[data-baixar]').forEach(function (p) {
-      var a = document.createElement('a');
-      a.className = 'botao';
-      a.href = REPOSITORIO + '/releases/latest/download/' + p.getAttribute('data-baixar') + '.zip';
-      a.innerHTML = '<svg><use href="#i-baixar"/></svg>Baixar este plugin';
-      p.appendChild(a);
+  // "Como instalar": o passo a passo fica recolhido e abre no botão
+  document.querySelectorAll('[data-abrir]').forEach(function (botao) {
+    var painel = document.getElementById(botao.getAttribute('aria-controls'));
+    botao.addEventListener('click', function () {
+      var aberto = painel.classList.toggle('aberto');
+      botao.setAttribute('aria-expanded', aberto ? 'true' : 'false');
     });
-    document.querySelectorAll('[data-repo-link]').forEach(function (s) {
-      s.innerHTML = ' <a href="' + REPOSITORIO + '">Código no GitHub</a>';
-    });
-  } else {
-    document.querySelectorAll('[data-baixar]').forEach(function (p) { p.remove(); });
-  }
+  });
+
+  document.querySelectorAll('[data-repo-link]').forEach(function (s) {
+    s.innerHTML = ' <a href="' + REPOSITORIO + '">Código no GitHub</a>';
+  });
 })();
 </script>
 </body>
