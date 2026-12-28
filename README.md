@@ -5,6 +5,8 @@ instalado sozinho.
 
 Testados no GIMP 3.0.2 para Windows.
 
+Tutoriais com passo a passo e prints: <https://gimpplugin.christec.com.br>
+
 ## Plugins
 
 | Plugin | Onde aparece no GIMP | O que faz |
