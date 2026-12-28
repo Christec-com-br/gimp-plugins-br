@@ -124,6 +124,15 @@ kbd, .menu-gimp {
 figure { margin: 16px 0 0; }
 figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--borda); border-radius: 8px; }
 figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
+.antes-depois { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.antes-depois > div { position: relative; }
+.antes-depois img { width: 100%; }
+.antes-depois span {
+  position: absolute; top: 8px; left: 8px; padding: 2px 10px; border-radius: 999px;
+  background: rgba(17, 24, 39, .82); color: #fff; font-size: 13px; font-weight: 600;
+}
+.antes-depois figcaption { grid-column: 1 / -1; margin-top: 0; }
+@media (max-width: 600px) { .antes-depois { grid-template-columns: 1fr; } }
 .aviso { padding: 12px 16px; border-left: 4px solid var(--destaque); background: #fff4ec; border-radius: 0 8px 8px 0; }
 .comando { display: flex; align-items: stretch; margin: 0 0 12px; border-radius: 8px; overflow: hidden; }
 .comando code {
@@ -258,6 +267,14 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
   <p class="onde">No GIMP: <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Remover fundo</b></p>
   <p data-baixar="remover-fundo"></p>
   <div class="cartao">
+    <h2>Antes e depois</h2>
+    <figure class="antes-depois">
+      <div><img src="imagens/exemplo-original.jpg" alt="Foto original: mulher de jaqueta amarela numa praça" loading="lazy" width="800" height="533"><span>Antes</span></div>
+      <div><img src="imagens/exemplo-remover-fundo.jpg" alt="A mesma foto só com a mulher, sem o fundo" loading="lazy" width="800" height="533"><span>Depois</span></div>
+      <figcaption>Foto de exemplo gerada por IA. O quadriculado é como o GIMP mostra a parte transparente.</figcaption>
+    </figure>
+  </div>
+  <div class="cartao">
     <h2>Passo a passo</h2>
     <ol class="passos">
       <li>Abra a foto no GIMP.</li>
@@ -293,6 +310,14 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
   <p class="onde">No GIMP: <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Trocar fundo...</b></p>
   <p data-baixar="trocar-fundo"></p>
   <div class="cartao">
+    <h2>Antes e depois</h2>
+    <figure class="antes-depois">
+      <div><img src="imagens/exemplo-original.jpg" alt="Foto original: mulher de jaqueta amarela numa praça" loading="lazy" width="800" height="533"><span>Antes</span></div>
+      <div><img src="imagens/exemplo-trocar-fundo.jpg" alt="A mesma mulher com um degradê do laranja ao roxo no lugar da praça" loading="lazy" width="800" height="533"><span>Depois</span></div>
+      <figcaption>Foto de exemplo gerada por IA. Aqui o fundo novo é um degradê na diagonal.</figcaption>
+    </figure>
+  </div>
+  <div class="cartao">
     <h2>Passo a passo</h2>
     <ol class="passos">
       <li>Clique na camada com a pessoa ou o objeto. Não precisa remover o fundo antes: se a foto ainda tem o fundo original, ele é removido automaticamente.</li>
@@ -325,6 +350,14 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
   <p class="resumo">Deixa a pessoa nítida e o fundo borrado, como o modo retrato do celular.</p>
   <p class="onde">No GIMP: <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Desfocar fundo...</b> e <b class="menu-gimp">Atualizar desfoque</b></p>
   <p data-baixar="desfocar-fundo"></p>
+  <div class="cartao">
+    <h2>Antes e depois</h2>
+    <figure class="antes-depois">
+      <div><img src="imagens/exemplo-original.jpg" alt="Foto original: mulher de jaqueta amarela numa praça, com tudo nítido" loading="lazy" width="800" height="533"><span>Antes</span></div>
+      <div><img src="imagens/exemplo-desfocar-fundo.jpg" alt="A mesma foto com a mulher nítida e a praça borrada" loading="lazy" width="800" height="533"><span>Depois</span></div>
+      <figcaption>Foto de exemplo gerada por IA, com a intensidade padrão (12).</figcaption>
+    </figure>
+  </div>
   <div class="cartao">
     <h2>Passo a passo</h2>
     <ol class="passos">
