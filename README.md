@@ -15,6 +15,7 @@ Testados no GIMP 3.0.2 para Windows.
 | [Contorno e sombra](contorno-sombra) | Camada > Contorno e sombra... | Cria um contorno estilo adesivo e uma sombra suave em volta do que está na camada. |
 | [Trocar fundo](trocar-fundo) | Camada > Trocar fundo... | Coloca uma cor, um degradê ou uma imagem como fundo novo atrás da camada. |
 | [Desfocar fundo](desfocar-fundo) | Camada > Desfocar fundo... / Atualizar desfoque | Deixa o fundo desfocado e o assunto nítido, como no modo retrato. |
+| [Aumentar resolução](aumentar-resolucao) | Imagem > Aumentar resolução... | Amplia a imagem 2, 3 ou 4 vezes, recriando os detalhes com IA. |
 
 ## Como instalar um plugin
 
@@ -30,7 +31,7 @@ Testados no GIMP 3.0.2 para Windows.
    `plug-ins\criar-forma\criar-forma.py`.
 4. Feche e abra o GIMP.
 
-O **Remover fundo** tem um passo a mais, descrito abaixo.
+O **Remover fundo** e o **Aumentar resolução** têm um passo a mais, descrito abaixo.
 
 ## Copiar tamanho e posição
 
@@ -113,6 +114,32 @@ Se algo do fundo ficou nítido por engano (ou parte do assunto ficou desfocada):
    onde deve desfocar, branco onde deve ficar nítido.
 2. Use **Camada > Atualizar desfoque**. O fundo desfocado é refeito a partir da máscara
    corrigida, com a mesma intensidade de antes.
+
+## Aumentar resolução
+
+1. Selecione a camada da foto ou do desenho.
+2. Use **Imagem > Aumentar resolução...** e escolha quanto aumentar (2, 3 ou 4 vezes) e o
+   tipo de imagem (foto, ou desenho/ilustração).
+3. A imagem inteira aumenta. A camada selecionada é refeita por IA, que recria os detalhes;
+   as outras camadas, as máscaras e a seleção são ampliadas do jeito comum.
+
+A IA é o [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN), que roda na placa de vídeo
+do próprio computador e precisa de uma placa com suporte a Vulkan. Numa NVIDIA RTX 3050,
+uma foto de 1248 × 832 px leva cerca de 16 segundos. Camadas com mais de 8 megapixels não
+são aceitas.
+
+O programa da IA é instalado à parte (Windows):
+
+1. Baixe o arquivo `realesrgan-ncnn-vulkan-20220424-windows.zip` na
+   [página de lançamentos do Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0).
+2. Crie a pasta abaixo e descompacte o conteúdo do `.zip` dentro dela:
+
+   ```
+   mkdir "%USERPROFILE%\.gimp-aumentar-resolucao"
+   ```
+
+   O arquivo `realesrgan-ncnn-vulkan.exe` e a pasta `models` têm de ficar diretamente
+   nessa pasta.
 
 ## Licença
 
