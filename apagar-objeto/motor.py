@@ -31,9 +31,11 @@ def preencher(sessao, pedaco, furo):
 
     h, w = furo.shape
     lado = max(h, w)
-    if h != w:                                  # o modelo quer um quadrado: espelha a borda
+    if h != w:
+        # O modelo quer um quadrado: espelha a borda. O furo é espelhado junto, senão o
+        # reflexo do objeto entraria como fundo conhecido e a IA o continuaria.
         pedaco = np.pad(pedaco, ((0, lado - h), (0, lado - w), (0, 0)), mode='symmetric')
-        furo = np.pad(furo, ((0, lado - h), (0, lado - w)))
+        furo = np.pad(furo, ((0, lado - h), (0, lado - w)), mode='symmetric')
 
     def redimensionar(matriz, tamanho, filtro):
         canais = [Image.fromarray(matriz[..., c]).resize((tamanho, tamanho), filtro)
@@ -90,7 +92,10 @@ def main():
         rotulos, _ = ndimage.label(falta)
         fatias = ndimage.find_objects(rotulos)
         fy, fx = fatias[0]
-        lado = int(max(LADO, CONTEXTO * max(fy.stop - fy.start, fx.stop - fx.start)))
+        maior = max(fy.stop - fy.start, fx.stop - fx.start)
+        lado = int(max(LADO, CONTEXTO * maior))
+        # Janela quadrada sempre que o objeto couber: sem espelhar borda e com menos redução.
+        lado = min(lado, max(min(altura, largura), maior + 16))
         y0, y1 = janela(fy.start, fy.stop, lado, altura)
         x0, x1 = janela(fx.start, fx.stop, lado, largura)
 
