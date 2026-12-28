@@ -17,6 +17,7 @@ Tutoriais com passo a passo e prints: <https://gimpplugin.christec.com.br>
 | [Contorno e sombra](contorno-sombra) | Camada > Contorno e sombra... | Cria um contorno estilo adesivo e uma sombra suave em volta do que está na camada. |
 | [Trocar fundo](trocar-fundo) | Camada > Trocar fundo... | Coloca uma cor, um degradê ou uma imagem como fundo novo atrás da camada. |
 | [Desfocar fundo](desfocar-fundo) | Camada > Desfocar fundo... / Atualizar desfoque | Deixa o fundo desfocado e o assunto nítido, como no modo retrato. |
+| [Apagar objeto](apagar-objeto) | Camada > Apagar objeto | Apaga o que estiver selecionado e refaz o fundo no lugar, com IA. |
 | [Aumentar resolução](aumentar-resolucao) | Imagem > Aumentar resolução... | Amplia a imagem 2, 3 ou 4 vezes, recriando os detalhes com IA. |
 
 ## Como instalar um plugin
@@ -33,7 +34,8 @@ Tutoriais com passo a passo e prints: <https://gimpplugin.christec.com.br>
    `plug-ins\criar-forma\criar-forma.py`.
 4. Feche e abra o GIMP.
 
-O **Remover fundo** e o **Aumentar resolução** têm um passo a mais, descrito abaixo.
+O **Remover fundo**, o **Apagar objeto** e o **Aumentar resolução** têm passos a mais,
+descritos abaixo.
 
 ## Copiar tamanho e posição
 
@@ -116,6 +118,32 @@ Se algo do fundo ficou nítido por engano (ou parte do assunto ficou desfocada):
    onde deve desfocar, branco onde deve ficar nítido.
 2. Use **Camada > Atualizar desfoque**. O fundo desfocado é refeito a partir da máscara
    corrigida, com a mesma intensidade de antes.
+
+## Apagar objeto
+
+1. Selecione a camada da foto e contorne o que quer apagar com qualquer ferramenta de
+   seleção. A Seleção livre serve bem, e não precisa de capricho.
+2. Use **Camada > Apagar objeto**. O objeto some e o fundo é refeito no lugar.
+
+Funciona melhor com objetos pequenos e médios. Objeto muito grande sai mais suave que o
+resto da foto, e fundo com texto ou muito detalhe pode ficar embaralhado.
+
+A IA é o [LaMa](https://github.com/advimman/lama) (licença Apache 2.0). Ela roda no próprio
+computador, sem placa de vídeo, no mesmo ambiente Python do **Remover fundo**: se ele ainda
+não está instalado, rode os dois comandos da seção dele. O arquivo do modelo é baixado à
+parte (Windows):
+
+1. Baixe o arquivo [`lama_livre.onnx`](https://github.com/Christec-com-br/gimp-plugins-br/releases/download/modelo-lama-1/lama_livre.onnx)
+   (cerca de 200 MB).
+2. Crie a pasta abaixo e mova o arquivo para dentro dela:
+
+   ```
+   mkdir "%USERPROFILE%\.gimp-apagar-objeto"
+   ```
+
+O modelo foi convertido para ONNX a partir do `big-lama.pt` distribuído em
+[Sanster/models](https://github.com/Sanster/models/releases/tag/add_big_lama), com o script
+[`ferramentas/converter.py`](apagar-objeto/ferramentas/converter.py).
 
 ## Aumentar resolução
 

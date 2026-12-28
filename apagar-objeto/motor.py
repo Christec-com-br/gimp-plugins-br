@@ -3,7 +3,8 @@
 #     python motor.py entrada.png mascara.png saida.png modelo.onnx
 # mascara.png: branco onde é para apagar. Grava saida.png, do mesmo tamanho da entrada, e
 # escreve na saída padrão o retângulo que mudou: "x0 y0 x1 y1".
-# O modelo é o LaMa convertido por converter.py, que aceita qualquer altura e largura.
+# O modelo é o LaMa convertido por ferramentas/converter.py, que aceita qualquer altura e
+# largura.
 
 import sys
 

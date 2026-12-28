@@ -1,5 +1,8 @@
 # Converte o big-lama.pt (TorchScript) para ONNX com altura e largura livres.
-#     python converter.py big-lama.pt saida.onnx
+#     python converter.py big-lama.pt lama_livre.onnx
+# Precisa do PyTorch (testado com o 2.16, só de CPU) e do pacote onnx. O big-lama.pt é o
+# LaMa (https://github.com/advimman/lama, licença Apache 2.0) em TorchScript, distribuído em
+# https://github.com/Sanster/models/releases/tag/add_big_lama
 # O exportador não conhece a transformada de Fourier nem números complexos, então estas
 # cinco operações são ensinadas aqui. A transformada é escrita como multiplicação por
 # matrizes de cossenos e senos montadas dentro do próprio modelo, a partir do tamanho da

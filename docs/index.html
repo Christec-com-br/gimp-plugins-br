@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plugins em português para o GIMP 3 — tutoriais</title>
-<meta name="description" content="Plugins gratuitos em português para o GIMP 3: remover fundo, trocar fundo, desfocar fundo, contorno e sombra, formas e mais. Tutoriais passo a passo.">
+<meta name="description" content="Plugins gratuitos em português para o GIMP 3: remover fundo, trocar fundo, desfocar fundo, apagar objetos, aumentar resolução, contorno e sombra, formas e mais. Tutoriais passo a passo.">
 <link rel="canonical" href="https://gimpplugin.christec.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -200,6 +200,7 @@ html:not(.com-js) [data-abrir] { display: none; }
   <symbol id="i-contorno" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="4"/><circle cx="11" cy="11" r="8"/><path d="M17.500 19.500a8 8 0 0 0 3-5" opacity=".5"/></symbol>
   <symbol id="i-trocar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="8" r="1.500"/></symbol>
   <symbol id="i-desfocar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9" stroke-dasharray="1 4"/></symbol>
+  <symbol id="i-apagar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 14.500l9-9a2 2 0 0 1 2.800 0l3.700 3.700a2 2 0 0 1 0 2.800l-7.500 7.500H8.500l-4-4a1 1 0 0 1 0-1z"/><path d="M9.500 9.500l6 6"/><path d="M8 20h13"/></symbol>
   <symbol id="i-aumentar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M14 4h6v6"/><path d="M20 4l-7 7"/><path d="M3 9V5a2 2 0 0 1 2-2h4"/><path d="M15 21h4a2 2 0 0 0 2-2v-4"/></symbol>
   <symbol id="i-baixar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></symbol>
 </svg>
@@ -221,6 +222,7 @@ html:not(.com-js) [data-abrir] { display: none; }
     <a href="#remover-fundo"><svg><use href="#i-remover"/></svg>Remover fundo</a>
     <a href="#trocar-fundo"><svg><use href="#i-trocar"/></svg>Trocar fundo</a>
     <a href="#desfocar-fundo"><svg><use href="#i-desfocar"/></svg>Desfocar fundo</a>
+    <a href="#apagar-objeto"><svg><use href="#i-apagar"/></svg>Apagar objeto</a>
     <a href="#aumentar-resolucao"><svg><use href="#i-aumentar"/></svg>Aumentar resolução</a>
     <a href="#contorno-sombra"><svg><use href="#i-contorno"/></svg>Contorno e sombra</a>
     <a href="#criar-forma"><svg><use href="#i-forma"/></svg>Criar forma</a>
@@ -239,6 +241,7 @@ html:not(.com-js) [data-abrir] { display: none; }
     <a href="#remover-fundo"><svg><use href="#i-remover"/></svg><div><strong>Remover fundo</strong><span>Tira o fundo da foto com IA, no próprio computador.</span></div></a>
     <a href="#trocar-fundo"><svg><use href="#i-trocar"/></svg><div><strong>Trocar fundo</strong><span>Coloca uma cor, um degradê ou uma imagem atrás do assunto.</span></div></a>
     <a href="#desfocar-fundo"><svg><use href="#i-desfocar"/></svg><div><strong>Desfocar fundo</strong><span>Assunto nítido e fundo borrado, como no modo retrato.</span></div></a>
+    <a href="#apagar-objeto"><svg><use href="#i-apagar"/></svg><div><strong>Apagar objeto</strong><span>Apaga o que você contornar e refaz o fundo com IA.</span></div></a>
     <a href="#aumentar-resolucao"><svg><use href="#i-aumentar"/></svg><div><strong>Aumentar resolução</strong><span>Amplia 2, 3 ou 4 vezes, recriando os detalhes com IA.</span></div></a>
     <a href="#contorno-sombra"><svg><use href="#i-contorno"/></svg><div><strong>Contorno e sombra</strong><span>Contorno estilo adesivo e sombra suave.</span></div></a>
     <a href="#criar-forma"><svg><use href="#i-forma"/></svg><div><strong>Criar forma</strong><span>45 formas, setas, balões e linhas com bordas suaves.</span></div></a>
@@ -434,6 +437,68 @@ html:not(.com-js) [data-abrir] { display: none; }
     <ul>
       <li>Precisa do plugin <a href="#remover-fundo">Remover fundo</a> instalado.</li>
       <li>Use um pincel de borda macia para a emenda não ficar marcada.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="pagina" id="apagar-objeto">
+  <h1>Apagar objeto</h1>
+  <p class="resumo">Apaga da foto o que você contornar e refaz o fundo no lugar, usando IA no próprio computador.</p>
+  <p class="onde">No GIMP: <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Apagar objeto</b></p>
+  <div class="acoes">
+    <a class="botao" href="https://github.com/Christec-com-br/gimp-plugins-br/releases/latest/download/apagar-objeto.zip"><svg><use href="#i-baixar"/></svg>Baixar este plugin</a>
+    <button class="botao secundario" type="button" data-abrir aria-expanded="false" aria-controls="instalar-apagar-objeto"><svg><use href="#i-passos"/></svg>Como instalar<svg class="seta"><use href="#i-seta"/></svg></button>
+  </div>
+  <div class="cartao instalar" id="instalar-apagar-objeto">
+    <h2>Como instalar</h2>
+    <ol class="passos">
+      <li>Baixe o arquivo <b>apagar-objeto.zip</b> pelo botão <b>Baixar este plugin</b>, logo acima.</li>
+      <li>Abra a pasta de plugins do GIMP. No Windows, aperte <kbd>Win</kbd> + <kbd>R</kbd>, cole o comando abaixo e confirme:
+        <div class="comando" style="margin-top:10px"><code>explorer "%APPDATA%\GIMP\3.0\plug-ins"</code><button type="button" data-copiar>Copiar</button></div>
+      </li>
+      <li>Abra o .zip e copie a pasta <b>apagar-objeto</b> que está dentro dele para essa pasta de plugins. Tem de ficar assim: <b>plug-ins\apagar-objeto\apagar-objeto.py</b>.</li>
+      <li>Monte o ambiente da IA, que roda fora do GIMP e é o mesmo do plugin <a href="#remover-fundo">Remover fundo</a>. É uma vez só. Com o Python instalado (testado com o 3.12), rode os dois comandos abaixo no Prompt de Comando, um de cada vez:
+        <div class="comando" style="margin-top:10px"><code>python -m venv "%USERPROFILE%\.gimp-remover-fundo\venv"</code><button type="button" data-copiar>Copiar</button></div>
+        <div class="comando"><code>"%USERPROFILE%\.gimp-remover-fundo\venv\Scripts\pip.exe" install "rembg[cpu]"</code><button type="button" data-copiar>Copiar</button></div>
+      </li>
+      <li>Baixe o modelo de IA, que é um arquivo à parte: <a href="https://github.com/Christec-com-br/gimp-plugins-br/releases/download/modelo-lama-1/lama_livre.onnx" rel="noopener">lama_livre.onnx</a> (cerca de 200 MB).</li>
+      <li>No Prompt de Comando, rode os dois comandos abaixo, um de cada vez. O primeiro cria a pasta do modelo e o segundo abre essa pasta:
+        <div class="comando" style="margin-top:10px"><code>mkdir "%USERPROFILE%\.gimp-apagar-objeto"</code><button type="button" data-copiar>Copiar</button></div>
+        <div class="comando"><code>explorer "%USERPROFILE%\.gimp-apagar-objeto"</code><button type="button" data-copiar>Copiar</button></div>
+      </li>
+      <li>Mova o arquivo <b>lama_livre.onnx</b> para essa pasta.</li>
+      <li>Feche e abra o GIMP. O comando aparece em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Apagar objeto</b>.</li>
+    </ol>
+    <p class="aviso">Se o Remover fundo já está instalado, pule o passo 4.</p>
+  </div>
+  <div class="cartao">
+    <h2>Antes e depois</h2>
+    <figure class="antes-depois">
+      <div><img src="imagens/exemplo-original.jpg" alt="Foto original: mulher de jaqueta amarela numa praça, com um poste e bancos ao fundo" loading="lazy" width="800" height="533"><span>Antes</span></div>
+      <div><img src="imagens/exemplo-apagar-objeto.jpg" alt="A mesma foto sem o poste e sem os bancos" loading="lazy" width="800" height="533"><span>Depois</span></div>
+      <figcaption>Foto de exemplo gerada por IA. Foram apagados o poste e os três bancos.</figcaption>
+    </figure>
+  </div>
+  <div class="cartao">
+    <h2>Passo a passo</h2>
+    <ol class="passos">
+      <li>Abra a foto no GIMP e clique na camada da foto.</li>
+      <li>Contorne o que quer apagar com qualquer ferramenta de seleção. A <b>Seleção livre</b> (tecla <kbd>F</kbd>) serve bem. Não precisa de capricho: basta o objeto ficar inteiro dentro do contorno, com uma pequena folga.<figure><img src="imagens/exemplo-apagar-selecao.jpg" alt="A foto de exemplo com o poste e os três bancos contornados por uma linha tracejada" loading="lazy" width="800" height="533"><figcaption>O que foi selecionado no exemplo acima: o poste e os três bancos, com folga em volta.</figcaption></figure></li>
+      <li>Vá em <b class="menu-gimp">Camada</b> › <b class="menu-gimp">Apagar objeto</b> e aguarde a barra de progresso.</li>
+      <li>O objeto some e o fundo é refeito no lugar. A seleção continua ativa: para tirá-la, vá em <b class="menu-gimp">Selecionar</b> › <b class="menu-gimp">Nada</b>.</li>
+    </ol>
+  </div>
+  <div class="cartao">
+    <h2>Bom saber</h2>
+    <ul>
+      <li>Funciona melhor com objetos pequenos e médios sobre fundos simples, como grama, piso ou parede.</li>
+      <li>Objeto muito grande sai mais suave que o resto da foto, e fundo com texto ou muito detalhe pode ficar embaralhado.</li>
+      <li>Dá para apagar vários objetos de uma vez: selecione todos antes de chamar o comando (segure <kbd>Shift</kbd> para somar seleções).</li>
+      <li>Só a camada selecionada é alterada. Grupos e camadas de texto não são aceitos.</li>
+      <li>Leva alguns segundos e não precisa de placa de vídeo.</li>
+      <li>A foto não sai do seu computador.</li>
+      <li>A IA é o <a href="https://github.com/advimman/lama" rel="noopener">LaMa</a>, um modelo de código aberto (licença Apache 2.0).</li>
+      <li>A instalação tem passos a mais: veja em <b>Como instalar</b>, no começo desta página.</li>
     </ul>
   </div>
 </section>
