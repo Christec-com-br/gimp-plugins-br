@@ -189,6 +189,7 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
   <symbol id="i-contorno" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="4"/><circle cx="11" cy="11" r="8"/><path d="M17.500 19.500a8 8 0 0 0 3-5" opacity=".5"/></symbol>
   <symbol id="i-trocar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="8" r="1.500"/></symbol>
   <symbol id="i-desfocar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9" stroke-dasharray="1 4"/></symbol>
+  <symbol id="i-aumentar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M14 4h6v6"/><path d="M20 4l-7 7"/><path d="M3 9V5a2 2 0 0 1 2-2h4"/><path d="M15 21h4a2 2 0 0 0 2-2v-4"/></symbol>
   <symbol id="i-baixar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></symbol>
 </svg>
 
@@ -210,6 +211,7 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
     <a href="#remover-fundo"><svg><use href="#i-remover"/></svg>Remover fundo</a>
     <a href="#trocar-fundo"><svg><use href="#i-trocar"/></svg>Trocar fundo</a>
     <a href="#desfocar-fundo"><svg><use href="#i-desfocar"/></svg>Desfocar fundo</a>
+    <a href="#aumentar-resolucao"><svg><use href="#i-aumentar"/></svg>Aumentar resolução</a>
     <a href="#contorno-sombra"><svg><use href="#i-contorno"/></svg>Contorno e sombra</a>
     <a href="#criar-forma"><svg><use href="#i-forma"/></svg>Criar forma</a>
     <a href="#copiar-geometria"><svg><use href="#i-copiar"/></svg>Copiar tamanho e posição</a>
@@ -227,6 +229,7 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
     <a href="#remover-fundo"><svg><use href="#i-remover"/></svg><div><strong>Remover fundo</strong><span>Tira o fundo da foto com IA, no próprio computador.</span></div></a>
     <a href="#trocar-fundo"><svg><use href="#i-trocar"/></svg><div><strong>Trocar fundo</strong><span>Coloca uma cor, um degradê ou uma imagem atrás do assunto.</span></div></a>
     <a href="#desfocar-fundo"><svg><use href="#i-desfocar"/></svg><div><strong>Desfocar fundo</strong><span>Assunto nítido e fundo borrado, como no modo retrato.</span></div></a>
+    <a href="#aumentar-resolucao"><svg><use href="#i-aumentar"/></svg><div><strong>Aumentar resolução</strong><span>Amplia 2, 3 ou 4 vezes, recriando os detalhes com IA.</span></div></a>
     <a href="#contorno-sombra"><svg><use href="#i-contorno"/></svg><div><strong>Contorno e sombra</strong><span>Contorno estilo adesivo e sombra suave.</span></div></a>
     <a href="#criar-forma"><svg><use href="#i-forma"/></svg><div><strong>Criar forma</strong><span>45 formas, setas, balões e linhas com bordas suaves.</span></div></a>
     <a href="#copiar-geometria"><svg><use href="#i-copiar"/></svg><div><strong>Copiar tamanho e posição</strong><span>Leva o tamanho e a posição de uma camada para outras.</span></div></a>
@@ -258,6 +261,19 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
     <div class="comando"><code>"%USERPROFILE%\.gimp-remover-fundo\venv\Scripts\pip.exe" install "rembg[cpu]"</code><button type="button" data-copiar>Copiar</button></div>
     <p>Na primeira vez que o plugin é usado, o modelo (cerca de 170 MB) é baixado sozinho; por isso a primeira execução demora mais.</p>
     <p class="aviso">Os plugins <a href="#trocar-fundo">Trocar fundo</a> e <a href="#desfocar-fundo">Desfocar fundo</a> usam o Remover fundo por dentro. Para eles funcionarem numa foto que ainda tem o fundo original, o Remover fundo precisa estar instalado.</p>
+  </div>
+  <div class="cartao">
+    <h2>Aumentar resolução: um passo a mais</h2>
+    <p>O Aumentar resolução usa o Real-ESRGAN, um programa de IA de código aberto que roda na placa de vídeo, fora do GIMP. Além de copiar a pasta do plugin, é preciso instalar esse programa uma única vez:</p>
+    <ol class="passos">
+      <li>Baixe o arquivo <b>realesrgan-ncnn-vulkan-20220424-windows.zip</b> (43 MB) na <a href="https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0" rel="noopener">página oficial do Real-ESRGAN</a>.</li>
+      <li>No Prompt de Comando, rode os dois comandos abaixo, um de cada vez. O primeiro cria a pasta do programa e o segundo abre essa pasta:
+        <div class="comando" style="margin-top:10px"><code>mkdir "%USERPROFILE%\.gimp-aumentar-resolucao"</code><button type="button" data-copiar>Copiar</button></div>
+        <div class="comando"><code>explorer "%USERPROFILE%\.gimp-aumentar-resolucao"</code><button type="button" data-copiar>Copiar</button></div>
+      </li>
+      <li>Abra o .zip e copie tudo o que está dentro dele para essa pasta. O arquivo <b>realesrgan-ncnn-vulkan.exe</b> e a pasta <b>models</b> têm de ficar diretamente nela.</li>
+    </ol>
+    <p class="aviso">O programa precisa de uma placa de vídeo com suporte a Vulkan e com o driver atualizado.</p>
   </div>
 </section>
 
@@ -384,6 +400,48 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
     <ul>
       <li>Precisa do plugin <a href="#remover-fundo">Remover fundo</a> instalado.</li>
       <li>Use um pincel de borda macia para a emenda não ficar marcada.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="pagina" id="aumentar-resolucao">
+  <h1>Aumentar resolução</h1>
+  <p class="resumo">Amplia a imagem 2, 3 ou 4 vezes e recria os detalhes com IA, em vez de só esticar os pixels.</p>
+  <p class="onde">No GIMP: <b class="menu-gimp">Imagem</b> › <b class="menu-gimp">Aumentar resolução...</b></p>
+  <p data-baixar="aumentar-resolucao"></p>
+  <div class="cartao">
+    <h2>Ampliação comum e com o plugin</h2>
+    <figure class="antes-depois">
+      <div><img src="imagens/exemplo-ampliacao-comum.jpg" alt="Detalhe da foto ampliada do jeito comum: rosto e casas borrados" loading="lazy" width="800" height="720"><span>Ampliação comum</span></div>
+      <div><img src="imagens/exemplo-aumentar-resolucao.jpg" alt="O mesmo detalhe ampliado pelo plugin: rosto e casas nítidos" loading="lazy" width="800" height="720"><span>Com o plugin</span></div>
+      <figcaption>Detalhe de uma foto de exemplo gerada por IA, de 416 × 277 px, ampliada 4 vezes.</figcaption>
+    </figure>
+  </div>
+  <div class="cartao">
+    <h2>Passo a passo</h2>
+    <ol class="passos">
+      <li>Abra a imagem no GIMP e clique na camada da foto ou do desenho.</li>
+      <li>Vá em <b class="menu-gimp">Imagem</b> › <b class="menu-gimp">Aumentar resolução...</b></li>
+      <li>Escolha quanto aumentar e o tipo de imagem, e clique em OK.</li>
+      <li>Aguarde a barra de progresso. A imagem inteira fica maior, com a camada refeita pela IA.</li>
+    </ol>
+  </div>
+  <div class="cartao">
+    <h2>Opções</h2>
+    <ul>
+      <li><b>Aumentar:</b> 2 vezes (o dobro), 3 vezes ou 4 vezes.</li>
+      <li><b>Tipo de imagem:</b> Foto, ou Desenho ou ilustração. Cada um usa um modelo de IA próprio.</li>
+    </ul>
+  </div>
+  <div class="cartao">
+    <h2>Bom saber</h2>
+    <ul>
+      <li>Só a camada selecionada passa pela IA (pode ser mais de uma). As outras camadas, as máscaras e a seleção são ampliadas do jeito comum, para tudo continuar alinhado.</li>
+      <li>Grupos e camadas de texto não passam pela IA.</li>
+      <li>Precisa de uma placa de vídeo com suporte a Vulkan. Numa NVIDIA RTX 3050, uma foto de 1248 × 832 px leva cerca de 16 segundos.</li>
+      <li>Camadas com mais de 8 megapixels (algo como 3400 × 2300 px) não são aceitas.</li>
+      <li>A imagem não sai do seu computador.</li>
+      <li>Este plugin tem <a href="#instalar">um passo a mais na instalação</a>.</li>
     </ul>
   </div>
 </section>
