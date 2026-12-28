@@ -3,17 +3,28 @@
 #     python motor.py entrada.png mascara.png saida.png modelo.onnx
 # mascara.png: branco onde é para apagar. Grava saida.png, do mesmo tamanho da entrada, e
 # escreve na saída padrão o retângulo que mudou: "x0 y0 x1 y1".
+# O modelo é o LaMa convertido por converter.py, que aceita qualquer altura e largura.
 
 import sys
 
-LADO = 512          # tamanho que o modelo LaMa recebe
-CONTEXTO = 2.0      # a janela tem este tanto do tamanho do objeto, para a IA ver o entorno
-EMENDA = 3          # largura, em pixels, da transição entre o trecho refeito e o original
+LADO_MINIMO = 512       # a janela em volta do objeto nunca é menor do que isto
+LADO_MAXIMO = 1280      # maior lado que o modelo recebe; janela maior é reduzida antes
+ESPESSURA_MAXIMA = 224  # área mais larga do que isto é reduzida antes de ir para o modelo:
+                        # com um vazio grande demais ele perde a estrutura do fundo e o
+                        # preenchimento sai lavado e acinzentado
+CONTEXTO = 2.0          # a janela tem este tanto do tamanho do objeto, para a IA ver o entorno
+EMENDA = 3              # largura, em pixels, da transição entre o trecho refeito e o original
+MULTIPLO = 8            # o modelo reduz a imagem 8 vezes por dentro
+FOLGA_MAXIMA = 64       # igual à FOLGA do plugin
+
+
+class Aviso(Exception):
+    """Problema que a pessoa resolve sozinha: o plugin mostra a mensagem como está."""
 
 
 def folga(area):
     """Quantos pixels crescer a área marcada, para levar junto a borda do objeto."""
-    return int(round(max(4.0, min(24.0, 0.04 * area ** 0.5))))
+    return int(round(max(4.0, min(float(FOLGA_MAXIMA), 0.04 * area ** 0.5))))
 
 
 def janela(inicio, fim, lado, limite):
@@ -24,43 +35,56 @@ def janela(inicio, fim, lado, limite):
     return a, a + lado
 
 
+def espessura(furo):
+    """Diâmetro do maior círculo que cabe dentro da área a refazer."""
+    from scipy import ndimage
+
+    passo = max(1, max(furo.shape) // 1024)             # em janela grande, mede por amostragem
+    return 2.0 * passo * float(ndimage.distance_transform_edt(furo[::passo, ::passo]).max())
+
+
 def preencher(sessao, pedaco, furo):
     """Refaz com a IA a parte `furo` de `pedaco` (H W 3, de 0 a 1). Devolve o pedaço inteiro."""
     import numpy as np
     from PIL import Image
 
-    h, w = furo.shape
-    lado = max(h, w)
-    if h != w:
-        # O modelo quer um quadrado: espelha a borda. O furo é espelhado junto, senão o
-        # reflexo do objeto entraria como fundo conhecido e a IA o continuaria.
-        pedaco = np.pad(pedaco, ((0, lado - h), (0, lado - w), (0, 0)), mode='symmetric')
-        furo = np.pad(furo, ((0, lado - h), (0, lado - w)), mode='symmetric')
-
-    def redimensionar(matriz, tamanho, filtro):
-        canais = [Image.fromarray(matriz[..., c]).resize((tamanho, tamanho), filtro)
+    def redimensionar(matriz, largura, altura, filtro):
+        canais = [Image.fromarray(matriz[..., c]).resize((largura, altura), filtro)
                   for c in range(matriz.shape[2])]
         return np.stack([np.asarray(c) for c in canais], axis=2)
 
-    if lado != LADO:
-        cor = redimensionar(pedaco, LADO, Image.BICUBIC if lado < LADO else Image.LANCZOS)
+    h, w = furo.shape
+    # Reduz o bastante para o vazio caber no que o modelo dá conta, mas sem deixar o lado
+    # menor da janela abaixo de LADO_MINIMO, e nunca amplia.
+    escala = max(ESPESSURA_MAXIMA / max(espessura(furo), 1.0), LADO_MINIMO / float(min(h, w)))
+    escala = min(1.0, escala, LADO_MAXIMO / float(max(h, w)))
+    th = max(1, int(round(h * escala)))
+    tw = max(1, int(round(w * escala)))
+    if (th, tw) != (h, w):
+        cor = redimensionar(pedaco, tw, th, Image.LANCZOS)
         mascara = np.asarray(Image.fromarray(furo.astype(np.float32))
-                             .resize((LADO, LADO), Image.BILINEAR)) > 0.01
+                             .resize((tw, th), Image.BILINEAR)) > 0.01
     else:
         cor, mascara = pedaco, furo
+
+    # O modelo quer lados múltiplos de 8 e não muito pequenos: completa espelhando a borda.
+    # O furo é espelhado junto, senão o reflexo do objeto entraria como fundo conhecido.
+    sobra_h = max(64, th + (-th) % MULTIPLO) - th
+    sobra_w = max(64, tw + (-tw) % MULTIPLO) - tw
+    if sobra_h or sobra_w:
+        cor = np.pad(cor, ((0, sobra_h), (0, sobra_w), (0, 0)), mode='symmetric')
+        mascara = np.pad(mascara, ((0, sobra_h), (0, sobra_w)), mode='symmetric')
     cor = np.clip(cor, 0.0, 1.0).astype(np.float32)
 
     refeito = sessao.run(None, {
-        'image': cor.transpose(2, 0, 1)[None],
-        'mask': mascara.astype(np.float32)[None, None],
+        'image': np.ascontiguousarray(cor.transpose(2, 0, 1)[None]),
+        'mask': np.ascontiguousarray(mascara.astype(np.float32)[None, None]),
     })[0][0].transpose(1, 2, 0)
-    if refeito.max() > 2.0:                     # este modelo responde de 0 a 255
-        refeito = refeito / 255.0
-    refeito = np.clip(refeito, 0.0, 1.0).astype(np.float32)
+    refeito = np.clip(refeito[:th, :tw], 0.0, 1.0).astype(np.float32)
 
-    if lado != LADO:
-        refeito = redimensionar(refeito, lado, Image.BICUBIC)
-    return np.clip(refeito[:h, :w], 0.0, 1.0)
+    if (th, tw) != (h, w):
+        refeito = redimensionar(refeito, w, h, Image.BICUBIC)
+    return np.clip(refeito, 0.0, 1.0)
 
 
 def main():
@@ -71,6 +95,7 @@ def main():
     from PIL import Image
     from scipy import ndimage
 
+    Image.MAX_IMAGE_PIXELS = None               # o arquivo vem do próprio GIMP
     original = Image.open(entrada)
     alfa = original.getchannel('A') if 'A' in original.getbands() else None
     cor = np.asarray(original.convert('RGB'), dtype=np.float32) / 255.0
@@ -82,6 +107,9 @@ def main():
         raise ValueError('nada foi marcado para apagar')
 
     apagar = ndimage.distance_transform_edt(~marcado) <= folga(marcado.sum())
+    if apagar.all():
+        raise Aviso('A seleção cobre a camada inteira: não sobra fundo para a IA se basear. '
+                    'Selecione só o objeto que quer apagar.')
 
     opcoes = ort.SessionOptions()
     opcoes.log_severity_level = 3
@@ -93,9 +121,7 @@ def main():
         fatias = ndimage.find_objects(rotulos)
         fy, fx = fatias[0]
         maior = max(fy.stop - fy.start, fx.stop - fx.start)
-        lado = int(max(LADO, CONTEXTO * maior))
-        # Janela quadrada sempre que o objeto couber: sem espelhar borda e com menos redução.
-        lado = min(lado, max(min(altura, largura), maior + 16))
+        lado = int(max(LADO_MINIMO, CONTEXTO * maior))
         y0, y1 = janela(fy.start, fy.stop, lado, altura)
         x0, x1 = janela(fx.start, fx.stop, lado, largura)
 
@@ -127,6 +153,9 @@ def main():
 if __name__ == '__main__':
     try:
         main()
+    except Aviso as exc:
+        sys.stderr.write('AVISO: %s\n' % exc)
+        sys.exit(1)
     except Exception as exc:                      # a mensagem volta para o GIMP pelo stderr
         sys.stderr.write('%s: %s\n' % (type(exc).__name__, exc))
         sys.exit(1)

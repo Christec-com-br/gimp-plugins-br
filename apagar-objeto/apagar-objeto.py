@@ -9,7 +9,7 @@
 # O modelo roda fora do GIMP, no mesmo ambiente Python do plugin Remover fundo:
 #     %USERPROFILE%\.gimp-remover-fundo\venv
 # e o arquivo do modelo fica em:
-#     %USERPROFILE%\.gimp-apagar-objeto\lama_fp32.onnx
+#     %USERPROFILE%\.gimp-apagar-objeto\lama_livre.onnx
 #
 # Licença: GPL v3 ou posterior.
 
@@ -31,11 +31,11 @@ from gi.repository import GLib
 PROC = 'python-fu-apagar-objeto'
 PYTHON_MOTOR = os.path.join(os.path.expanduser('~'), '.gimp-remover-fundo', 'venv',
                             'Scripts', 'python.exe')
-MODELO = os.path.join(os.path.expanduser('~'), '.gimp-apagar-objeto', 'lama_fp32.onnx')
+MODELO = os.path.join(os.path.expanduser('~'), '.gimp-apagar-objeto', 'lama_livre.onnx')
 MOTOR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'motor.py')
 TEMPO_MAXIMO = 600      # segundos
-LADO_DA_IA = 512        # o motor trabalha em janelas deste tamanho, ou do dobro do objeto
-FOLGA = 24              # o quanto o motor pode crescer a área marcada
+LADO_DA_IA = 512        # a janela do motor tem pelo menos este lado, ou o dobro do objeto
+FOLGA = 64              # o quanto o motor pode crescer a área marcada (FOLGA_MAXIMA dele)
 
 
 def erro(procedure, mensagem):
@@ -108,6 +108,8 @@ def rodar_motor(entrada, mascara, saida):
         saida_erro = processo.stderr.read().decode('utf-8', 'replace').strip()
     if processo.returncode != 0 or not os.path.exists(saida):
         ultima = saida_erro.splitlines()[-1] if saida_erro else 'erro desconhecido'
+        if ultima.startswith('AVISO: '):          # recado do motor para quem está usando
+            return ultima[len('AVISO: '):], None
         return 'O modelo de IA falhou: ' + ultima, None
     with open(registro, 'r') as resposta:
         numeros = resposta.read().split()
