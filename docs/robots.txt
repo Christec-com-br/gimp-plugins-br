@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gimpplugin.christec.com.br/sitemap.xml

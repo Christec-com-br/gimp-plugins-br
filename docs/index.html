@@ -247,7 +247,7 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
       <li>Abra a pasta de plugins do GIMP. No Windows, aperte <kbd>Win</kbd> + <kbd>R</kbd>, cole o comando abaixo e confirme:
         <div class="comando" style="margin-top:10px"><code>explorer "%APPDATA%\GIMP\3.0\plug-ins"</code><button type="button" data-copiar>Copiar</button></div>
       </li>
-      <li>Descompacte o .zip dentro dessa pasta. Tem de ficar uma pasta com o nome do plugin e, dentro dela, o arquivo <b>.py</b> de mesmo nome. Exemplo: <b>plug-ins\criar-forma\criar-forma.py</b>.</li>
+      <li>Abra o .zip e copie a pasta que está dentro dele para essa pasta de plugins. Tem de ficar uma pasta com o nome do plugin e, dentro dela, o arquivo <b>.py</b> de mesmo nome. Exemplo: <b>plug-ins\criar-forma\criar-forma.py</b>.</li>
       <li>Feche e abra o GIMP. O comando novo aparece no menu indicado no tutorial.</li>
     </ol>
   </div>
@@ -491,7 +491,7 @@ figcaption { margin-top: 6px; font-size: 14px; color: var(--apoio); }
 <script>
 (function () {
   // Endereço do repositório no GitHub. Vazio = os botões de baixar não aparecem.
-  var REPOSITORIO = '';
+  var REPOSITORIO = 'https://github.com/Christec-com-br/gimp-plugins-br';
 
   var paginas = Array.prototype.slice.call(document.querySelectorAll('.pagina'));
   var links = Array.prototype.slice.call(document.querySelectorAll('.lateral nav a'));

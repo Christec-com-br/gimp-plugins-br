@@ -25,8 +25,8 @@ Testados no GIMP 3.0.2 para Windows.
    explorer "%APPDATA%\GIMP\3.0\plug-ins"
    ```
 
-3. Descompacte o `.zip` ali dentro. O resultado tem de ser uma pasta com o nome do plugin
-   e, dentro dela, o arquivo `.py` de mesmo nome. Exemplo:
+3. Abra o `.zip` e copie a pasta que está dentro dele para ali. O resultado tem de ser uma
+   pasta com o nome do plugin e, dentro dela, o arquivo `.py` de mesmo nome. Exemplo:
    `plug-ins\criar-forma\criar-forma.py`.
 4. Feche e abra o GIMP.
 
